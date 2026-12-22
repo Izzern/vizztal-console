@@ -5,7 +5,7 @@ All notable changes to this skin suite. The format follows
 
 ## [2.0] - Unreleased
 
-Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
+Needs Rainmeter 5.0 or later (64-bit).
 
 ### Added
 - **Disk** and **Battery** gauges, in both Gauge and Honeycomb styles. Disk
@@ -125,8 +125,3 @@ Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
   its edge with Visualizer. Every tab label now uses the same font (Arimo Bold).
 - Settings pages line up the same way: each section's help text starts right
   after its title, and the Sound Deck Scale row matches the other pages.
-
-## [1.x]
-
-The Rainmeter 4.5 version. Get it from the `v1-rainmeter-4.5` branch or the
-1.x release.
