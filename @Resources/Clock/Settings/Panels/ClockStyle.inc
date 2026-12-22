@@ -1289,34 +1289,17 @@ Meter=Shape
 Group=FontDrop
 X=(#ContainerSelectionX# + (190 * #SettingsScale#))
 Y=(#ContainerSelectionY# + (227 * #SettingsScale#))
-Shape=Rectangle 0,0,(170 * #SettingsScale#),(150 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
+Shape=Rectangle 0,0,(170 * #SettingsScale#),(120 * #SettingsScale#) | Fill Color 0,0,0,1 | StrokeWidth 0
 Hidden=1
 DynamicVariables=1
-
-[FontDropTRLCD]
-Meter=String
-MeterStyle=DropDownItemStyle
-Group=FontDrop
-W=(146 * #SettingsScale#)
-X=([FontDropDownBox:X])
-Y=([FontDropDownBox:Y] + (15 * #SettingsScale#))
-Text="TR LCD (not included)"
-FontSize=(9 * #SettingsScale#)
-ClipString=1
-AntiAlias=1
-DynamicVariables=1
-Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables "FontFace#ClockLayout#" "TR LCD" "#@#Clock\Settings\VariablesClock.user.inc"][!WriteKeyValue Variables "FontKey#ClockLayout#" "TRLCD" "#@#Clock\Settings\VariablesClock.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"][!HideMeterGroup "FontDrop"]
-ToolTipType=1
-ToolTipText="A digital LCD look. Not included: install it yourself."
 
 [FontDropDSEG]
 Meter=String
 MeterStyle=DropDownItemStyle
 Group=FontDrop
 W=(146 * #SettingsScale#)
-X=0r
-Y=(30 * #SettingsScale#)r
+X=([FontDropDownBox:X])
+Y=([FontDropDownBox:Y] + (15 * #SettingsScale#))
 Text="DSEG"
 FontFace=DSEG14 Classic
 ClipString=1

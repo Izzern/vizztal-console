@@ -49,7 +49,7 @@ Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
   in your colors.
 - Clock > Style: **Text** (clock font, and the time, seconds and date colors
   and glows; each font has its own hand-tuned Compact
-  layout, starting from the original TR LCD and Square Sans Serif 7 ones, and
+  layout, starting from the original Square Sans Serif 7 one, and
   the date uses the same font) and **Hands** (hour, minute and second hand colors, and the
   outline).
 - The Visualizer's Picture fill has its own picture. When the background and
@@ -101,6 +101,8 @@ Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
   overwrites them.
 
 ### Removed
+- The TR LCD clock font, which was never included. A Clock set to it switches to
+  **DSEG**, the LCD-style font that ships with the skins.
 - The weather.com key and addresses.
 - The Stream Deck skin, which only worked for one game and needed a plugin
   that wasn't included. The Sound Deck replaces it.
