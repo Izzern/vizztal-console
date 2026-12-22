@@ -8,11 +8,11 @@ Bands=26
 FreqMin=300
 FreqMax=13000
 GainUser=5
-Selection=Spectrogram
-FillType=Classic
-BGType=Image
+Selection=Spectrum
+FillType=Picture
+BGType=None
 BGImage=#@#Visualizer\Backgrounds\record-player.png
-FillImage=#BGImage#
+FillImage=#@#Visualizer\Backgrounds\radio-volume-gradient.png
 
 ;=================================================================
 ;---------------------------- Styles -----------------------------
@@ -25,7 +25,7 @@ AlphaUser=50
 ;BGType: what sits behind it. None, Color or Image.
 ;BGImage: the background picture. Put your own in Visualizer\Backgrounds.
 ;FillImage: the picture the bars show with the Picture fill (Spectrum and Peaks).
-;#BGImage# uses the background picture.
+;#BGImage# here uses the background picture.
 ;BarColor: the Main Color. Bars and the Peaks area (Solid fill) and the Wave.
 ;StrokeColor: the Peak Line, the line on top of the Peaks area, and the settings gear.
 ;BGColorRGB: the background color, when BGType is Color.
