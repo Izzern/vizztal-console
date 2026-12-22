@@ -1,0 +1,220 @@
+==================================================================
+-------------------- Izzern System Monitor -----------------------
+==================================================================
+
+Version 2.0 - Requires Rainmeter 5.0 or later (64-bit Windows 10
+version 1903+ or Windows 11).
+
+  Skin version   Rainmeter              Where to get it
+  2.0            5.0 or later, 64-bit   master branch / v2.0 release
+  1.x            4.5                    v1-rainmeter-4.5 branch /
+                                        v1.x release
+
+Still on Rainmeter 4.5? Use version 1.x. Version 2.0 uses features
+that are new in Rainmeter 5.0 (TextEdit fields, JSON weather,
+LuaJIT) and will not work on 4.5.
+
+What's new: see CHANGELOG.md.
+
+These skins are a simple, easily customized system monitor. They
+need very little setup, and everything is adjusted in the Settings
+window: click any skin's icon to open it.
+
+=================================================================
+------------------------------ Skins ----------------------------
+=================================================================
+
+Monitor gauges (Gauge or Honeycomb style, picked in Settings):
+  CPU Usage (%)          CPU Temp (C)
+  GPU Usage (%)          GPU Temp (C)
+  VRAM (GB)              RAM Usage (%)
+  Disk Usage (%)         Battery (%)
+  Network (up and down; the tooltip shows Wi-Fi name and signal)
+  FPS gauge and FPS overlay
+
+Clock     Analog, Compact and Compact + Forecast, with weather.
+Visualizer
+          Spectrum, Spectrogram, Wave or Peaks, with your choice of
+          colors, reflection and background (a picture, a gradient
+          or one color).
+
+The gauges fill up and change color with the value. The usual
+thresholds (in % or C) are:
+  Low      Mid        High       Max
+  <60      60 - 80    80 - 95    >95
+Battery runs the other way, since a full battery is the good one:
+  >40      20 - 40    10 - 20    <10
+
+Disk shows how full a drive is, with its activity and read and
+write speeds in the tooltip. List your drives in Settings >
+Monitor > System (e.g. CDE), then click the gauge or scroll on
+it to step through them. The icon still opens Settings.
+Battery shows -- on a PC without a battery.
+Both read Windows directly, so they work with any data source.
+
+The Welcome skin finds your CPU, GPU, RAM and network adapters each
+time it opens or refreshes, and saves them for the gauges. If a
+device is missing later, or you move or rename the skin folder,
+click Set Variables in Settings > Monitor > System.
+
+=================================================================
+----------------------------- Settings --------------------------
+=================================================================
+
+Click any skin's icon (CPU, GPU, RAM, FPS, Clock, Visualizer, or the
+Sound Deck's gear) to open Settings. It has a tab for each part of
+the suite (Monitor, FPS, Clock, Visualizer, Sound Deck) and a System
+and a Style page. Position
+settings (text offsets, the FPS overlay) are at the bottom of Style.
+
+  - Hover any box or dropdown for a tooltip.
+  - Colors: click the chip in a color box for presets, or type R,G,B
+    (each 0-255) and press Enter. Gauge text colors can be Auto,
+    which follows the gauge level.
+  - Each System page has Restore Default Settings.
+  - Light or Dark mode and an accent color: the gear at the bottom left.
+
+Your settings are saved in *.user.inc files next to the shipped
+*.defaults.inc files, so updating the skins never overwrites them.
+
+Visualizer pictures: put your own PNG or JPG pictures in
+@Resources\Visualizer\Backgrounds (Settings > Visualizer > Style >
+Folder opens it), then step to it with the arrows. Browse... picks
+a picture from anywhere on your PC.
+
+=================================================================
+---------------------------- Sound Deck -------------------------
+=================================================================
+
+A volume mixer. It uses the free AppVolume plugin by khanhas
+(AppVolume.dll, version 1.2.3, 64-bit), which Rainmeter doesn't come
+with, so a copy ships in @Resources\Plugins\64bit. If the plugin isn't
+installed yet, the Sound Deck says so under the master volume: click
+that line to copy it into Rainmeter's Plugins folder, and the Sound
+Deck reloads with your apps. To do it by hand instead, exit Rainmeter,
+copy @Resources\Plugins\64bit\AppVolume.dll to
+%APPDATA%\Rainmeter\Plugins, and start Rainmeter. The official release
+is at https://github.com/khanhas/AppVolumePlugin/releases.
+
+The top row is the master volume of the output
+device in use (if AppVolume.dll is missing, the skin says so there), and below it is one row for each app that is playing
+sound (up to 6). The gear at the top left opens its Settings: size,
+how many app rows, apps to hide, Light or Dark, font and colors.
+
+  - Click or drag a slider to set the volume, or scroll the mouse
+    wheel over it to fine-tune.
+  - Click an icon to mute or unmute. Muted rows turn grey.
+  - Click the device icon at the top right to pick the output
+    device from a list.
+  - The line under each slider is the live sound level.
+  - Changes made with your keyboard or in Windows show up at once.
+
+App icons are read from each program the first time it plays sound
+and saved in @Resources\Sound Deck\Cache. Apps whose icon can't be
+read get a music note icon. To leave apps out, type their names in
+Settings > Sound Deck > System > Hidden Apps, like: discord, steam
+
+=================================================================
+-------------------------- Data Sources -------------------------
+=================================================================
+
+Pick where the gauges get their readings in Settings > Monitor >
+System > Data Source. Each gauge looks the same whichever you pick,
+and its tooltip names the source. A reading the source can't give
+shows "--".
+
+Built-in     Nothing to install. CPU, RAM, disk, battery, network, Wi-Fi, GPU
+             load and VRAM. CPU temp needs the free Core Temp
+             app running. No GPU temp, clock, power, fan or FPS.
+Afterburner  Everything, including FPS. Needs MSI Afterburner,
+             RivaTuner Statistics Server (for FPS) and the 64-bit
+             MSIAfterburner plugin (links below).
+HWiNFO       Everything, including FPS. FPS comes from RivaTuner
+             (RTSS) when it is running, otherwise from HWiNFO's
+             own PresentMon reading. Settings shows which one.
+             Works with free HWiNFO, no plugin needed:
+             1. HWiNFO Settings: tick "Enable reporting to Gadget".
+             2. In the Sensors window, right-click each reading and
+                tick "Report value in Gadget": Total CPU Usage,
+                Core Clocks (avg), CPU Package Power, CPU (Tctl/Tdie)
+                or CPU Package, GPU Temperature, GPU Core Load,
+                GPU Clock, GPU Power, GPU Fan [%], GPU Memory
+                Allocated and Framerate.
+             3. Pick HWiNFO in Data Source (or click Set Variables).
+                The readings are found automatically.
+
+If you have more than one GPU, pick it in Settings > Monitor >
+System > GPU. For the Network gauge, type your connection's top
+speed in Mbps on the same page.
+
+=================================================================
+------------------------------ Links ----------------------------
+=================================================================
+
+MSI Afterburner:
+https://www.msi.com/Landing/afterburner/graphics-cards
+
+MSIAfterburner.dll (Rainmeter plugin):
+https://forums.guru3d.com/threads/rainmeter-plugin-for-msi-afterburner.319558/
+(Alternate links on page 10 of the forum)
+
+HWiNFO:
+https://www.hwinfo.com/
+
+=================================================================
+----------------------------- Weather ---------------------------
+=================================================================
+
+The Clock's weather comes from Open-Meteo (https://open-meteo.com),
+a free service that needs no account or key. Weather data by
+Open-Meteo.com, licensed CC BY 4.0. Set your location with
+Settings > Clock > Search City, which uses Open-Meteo's place
+search. Moon phase, moonrise and moonset are worked out on your PC.
+
+Pick the weather pictures in Settings > Clock > Weather Icons:
+Classic (Izzern's own icons) or Meteocons by Bas Milius
+(https://github.com/basmilius/weather-icons), licensed under the MIT
+License. License text: @Resources\Licenses\Meteocons-MIT.txt.
+
+=================================================================
+------------------------ Included Plugins -----------------------
+=================================================================
+
+AudioAnalyzer (used by the Visualizer) by rxtd, licensed under the
+GNU GPL version 3. License text: @Resources\Licenses\
+AudioAnalyzer-GPL-3.0.txt. The bundled AudioAnalyzer.dll
+(@Resources\Plugins\64bit) is the unchanged 64-bit build of the
+AudioAnalyzer-v2.0.4-release (file version 2.0.3.3). Its source code:
+https://github.com/d-uzlov/Rainmeter-Plugins-by-rxtd/tree/AudioAnalyzer-v2.0.4-release
+Releases: https://github.com/d-uzlov/Rainmeter-Plugins-by-rxtd/releases
+
+AppVolume (used by the Sound Deck) by khanhas, licensed under the
+GNU GPL version 3. License text: @Resources\Licenses\
+AppVolume-GPL-3.0.txt. The bundled AppVolume.dll is the unchanged
+64-bit build from the official 1.2.3 release. Its source code:
+https://github.com/khanhas/AppVolumePlugin/tree/1.2.3
+Releases: https://github.com/khanhas/AppVolumePlugin/releases
+
+If the Visualizer or Sound Deck can't find its plugin, it shows a line
+you can click to copy the bundled DLL into Rainmeter's Plugins folder
+(%APPDATA%\Rainmeter\Plugins). A copy that is already there is never
+replaced.
+
+=================================================================
+------------------------ Included Fonts -------------------------
+=================================================================
+
+Rainmeter loads these from @Resources\Fonts, so nothing to install.
+
+Square Sans Serif 7 (Clock) by Sizenko Alexander, Style-7,
+http://www.styleseven.com. Freeware; see SquareSansSerif7-readme.txt.
+
+Roboto (Sound Deck) by The Roboto Project Authors, licensed under
+the SIL Open Font License 1.1; see Roboto-OFL.txt.
+
+DSEG7 Classic and DSEG14 Classic (Clock) by keshikan,
+https://www.keshikan.net, licensed under the SIL Open Font License 1.1;
+see DSEG-OFL.txt.
+
+TR LCD is not included. The Clock has a layout for it: install the font
+yourself, then pick it in Settings > Clock > Style > Time Font.

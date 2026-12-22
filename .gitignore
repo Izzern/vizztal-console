@@ -1,0 +1,16 @@
+# Your own settings. Each one overrides the shipped *.defaults.inc next to it.
+*.user.inc
+
+# Visualizer layouts, made on your PC by Scripts\CreateSpectrum.lua and CreatePeaks.lua.
+@Resources/Visualizer/Settings/MeasureBands.inc
+@Resources/Visualizer/Settings/MeasurePeaks.inc
+@Resources/Visualizer/Styles/Spectrum.inc
+@Resources/Visualizer/Styles/SpectrumReflection.inc
+@Resources/Visualizer/Styles/Peaks.inc
+@Resources/Visualizer/Styles/PeaksReflection.inc
+
+# Spectrogram and Waveform pictures that the AudioAnalyzer plugin redraws while it runs.
+@Resources/Visualizer/Images/*.bmp
+
+# App icons the Sound Deck pulls out of each program, made on your PC by Scripts\ExtractIcons.ps1.
+@Resources/Sound Deck/Cache/
