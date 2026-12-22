@@ -41,4 +41,4 @@ ImageTint=#StrokeColor#
 H=(20 * #ScaleVis#)
 X=0
 Y=(#BarHeight# - (22 * #ScaleVis#))
-LeftMouseUpAction=[!ToggleConfig "#Path#\Settings" "Settings.ini"]
+LeftMouseUpAction=[!ToggleConfig "#ROOTCONFIG#\Settings" "Settings.ini"]

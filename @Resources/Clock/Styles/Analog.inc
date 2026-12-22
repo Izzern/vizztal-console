@@ -73,7 +73,7 @@ Shape7=Ellipse 0,#CircleY#,#CircleR# | Fill Color #AnalogPrimaryColor# | StrokeW
 
 Shape8=Ellipse 0,#CircleY#,#CircleButtonR# | Fill Color 0,0,0,0 | StrokeWidth #CircleStrokeWidth# | StrokeColor 0,0,0,0
 
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Clock\Settings\Panels\ClockSystem" "#@#Settings\Selection.user.inc"][!ToggleConfig "#Path#\Settings" "Settings.ini"]
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Clock\Settings\Panels\ClockSystem" "#@#Settings\Selection.user.inc"][!ToggleConfig "#ROOTCONFIG#\Settings" "Settings.ini"]
 ToolTipType=1
 ToolTipTitle="#WxPlace# [\x2014] #WxTemp#[\x00B0] (#WxCondition#)"
 ToolTipWidth=280

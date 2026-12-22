@@ -115,7 +115,7 @@ local function Spectrum(bands)
     'Shape=Rectangle (#UnitStartX# * 0), ' .. BarY(0) .. ', #UnitWidth#, ' .. BarH(0) .. ', #UnitRounding# | Extend SpectrumModifiers',
     '',
     'Disabled=0',
-    'LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\\Settings\\Panels\\VisualizerSystem" "#@#Settings\\Selection.user.inc"][!ToggleConfig "#Path#\\Settings" "Settings.ini"]',
+    'LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\\Settings\\Panels\\VisualizerSystem" "#@#Settings\\Selection.user.inc"][!ToggleConfig "#ROOTCONFIG#\\Settings" "Settings.ini"]',
     'SpectrumModifiers=Fill Color 0,0,0,1 | StrokeWidth #StrokeWidth# | Stroke Color 0,0,0,1',
     'SpectrumGradient=90 | #GradientBottom#,255 ; #SpectrumStart# | #GradientMiddle#,255 ; #SpectrumMid# | #GradientTop#,150 ; #SpectrumEnd#',
     '',

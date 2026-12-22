@@ -1,4 +1,4 @@
-# Changelog
+# Vizztal Console changelog
 
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -63,6 +63,14 @@ Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
 - **Weather Icons** choice (Settings > Clock > System): Classic or Meteocons.
 
 ### Changed
+- The suite is now called **Vizztal Console** (it was MSIA Dashboard Gauges),
+  and its skin folder is `Vizztal`. The Settings and Welcome title pictures show
+  the new name.
+- Skin files no longer end in "MSIA", since they work with every data source:
+  `cpu usage MSIA.ini` is now `cpu usage.ini`, and so on for CPU Temp, GPU Usage,
+  GPU Temp, VRAM Process and the FPS gauge and overlay.
+- Skins find each other whatever the skin folder is called, so renaming it no
+  longer breaks the icons that open Settings.
 - **Settings has two pages per skin, System and Style.** The Position page is
   gone: its settings (text offsets, and the FPS overlay's size) are
   now at the bottom of the Style page. Every page uses the same grid, with rows

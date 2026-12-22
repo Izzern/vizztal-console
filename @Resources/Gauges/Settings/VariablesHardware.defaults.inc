@@ -60,4 +60,4 @@ WifiName=None
 WifiIP=Disconnected
 WifiConn=Disconnected
 WifiDns=None
-Path=MSIA Dashboard Gauges Master
+Path=Vizztal

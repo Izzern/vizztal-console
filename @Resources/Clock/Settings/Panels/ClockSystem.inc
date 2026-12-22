@@ -82,7 +82,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#Scale#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables Scale "[$Input]" "#@#Clock\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\Clock"]
+OnSubmitAction=[!WriteKeyValue Variables Scale "[$Input]" "#@#Clock\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 OnDismissAction=[!TextEdit:Reset MeterScaleValue]
 AntiAlias=1
 ToolTipType=1
@@ -145,7 +145,7 @@ Y=0r
 InitialText=#Latitude#
 W=#TextEditLocW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables Latitude "[$Input]" "#@#Clock\Settings\VariablesWeather.user.inc"][!WriteKeyValue Variables LocationName "" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#PATH#\Clock"]
+OnSubmitAction=[!WriteKeyValue Variables Latitude "[$Input]" "#@#Clock\Settings\VariablesWeather.user.inc"][!WriteKeyValue Variables LocationName "" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 OnDismissAction=[!TextEdit:Reset MeterLatValue]
 AntiAlias=1
 ToolTipType=1
@@ -179,7 +179,7 @@ Y=0r
 InitialText=#Longitude#
 W=#TextEditLocW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables Longitude "[$Input]" "#@#Clock\Settings\VariablesWeather.user.inc"][!WriteKeyValue Variables LocationName "" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#PATH#\Clock"]
+OnSubmitAction=[!WriteKeyValue Variables Longitude "[$Input]" "#@#Clock\Settings\VariablesWeather.user.inc"][!WriteKeyValue Variables LocationName "" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 OnDismissAction=[!TextEdit:Reset MeterLongValue]
 AntiAlias=1
 ToolTipType=1
@@ -214,7 +214,7 @@ Parameter=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "#@#Clock
 ShowWindow=1
 OutputType=ANSI
 UpdateDivider=-1
-FinishAction=[!Refresh][!Refresh "#PATH#\Clock"]
+FinishAction=[!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 
 [];===============================================================
 ;-------------------------- Weather Icons ------------------------
@@ -246,7 +246,7 @@ Y=(3 * #SettingsScale#)r
 Shape=Rectangle 0,0,(150 * #SettingsScale#),(44 * #SettingsScale#),#BoxValueMdR# | Extend ChipLook
 ChipLook=Fill Color #InputFill# | StrokeWidth 1 | Stroke Color #InputBorder#
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Weather" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#PATH#\Clock"]
+LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Weather" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 ToolTipType=1
 ToolTipText="Izzern's own weather icons"
 
@@ -278,7 +278,7 @@ Y=(-13 * #SettingsScale#)r
 Shape=Rectangle 0,0,(150 * #SettingsScale#),(44 * #SettingsScale#),#BoxValueMdR# | Extend ChipLook
 ChipLook=Fill Color #InputFill# | StrokeWidth 1 | Stroke Color #InputBorder#
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Meteocons" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#PATH#\Clock"]
+LeftMouseUpAction=[!WriteKeyValue Variables WeatherIcons "Meteocons" "#@#Clock\Settings\VariablesWeather.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\Clock"]
 ToolTipType=1
 ToolTipText="Meteocons by Bas Milius (MIT licence)"
 
@@ -453,7 +453,7 @@ H=(#ButtonBottomH# * 2)
 Text="Reset"
 AntiAlias=1
 Hidden=1
-LeftMouseDownAction=[!CommandMeasure ResetClock "Reset()"][!Refresh "#PATH#\Clock"][!Refresh]
+LeftMouseDownAction=[!CommandMeasure ResetClock "Reset()"][!Refresh "#ROOTCONFIG#\Clock"][!Refresh]
 LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
 MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
 
