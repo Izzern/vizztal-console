@@ -4,17 +4,11 @@
 
 Author: Izzern
 
-Version 2.0 - Requires Rainmeter 5.0 or later (64-bit Windows 10
-version 1903+ or Windows 11).
+Version 2.0
 
-  Skin version   Rainmeter              Where to get it
-  2.0            5.0 or later, 64-bit   master branch / v2.0 release
-  1.x            4.5                    v1-rainmeter-4.5 branch /
-                                        v1.x release
-
-Still on Rainmeter 4.5? Use version 1.x. Version 2.0 uses features
-that are new in Rainmeter 5.0 (TextEdit fields, JSON weather,
-LuaJIT) and will not work on 4.5.
+Needs Rainmeter 5.0 or later, on 64-bit Windows 10 (version 1903 or
+later) or Windows 11. It will not work on older Rainmeter versions.
+Get Rainmeter at https://www.rainmeter.net.
 
 What's new: see CHANGELOG.md.
 
