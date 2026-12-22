@@ -1,6 +1,8 @@
 ==================================================================
--------------------- Izzern System Monitor -----------------------
+------------------------ Vizztal Console -------------------------
 ==================================================================
+
+Author: Izzern
 
 Version 2.0 - Requires Rainmeter 5.0 or later (64-bit Windows 10
 version 1903+ or Windows 11).
@@ -215,6 +217,3 @@ the SIL Open Font License 1.1; see Roboto-OFL.txt.
 DSEG7 Classic and DSEG14 Classic (Clock) by keshikan,
 https://www.keshikan.net, licensed under the SIL Open Font License 1.1;
 see DSEG-OFL.txt.
-
-TR LCD is not included. The Clock has a layout for it: install the font
-yourself, then pick it in Settings > Clock > Style > Time Font.
