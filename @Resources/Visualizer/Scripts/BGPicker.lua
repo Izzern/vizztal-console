@@ -94,7 +94,7 @@ local function Use(path, saved)
   if not Save(Key(), saved) then return end
   SKIN:Bang('!SetVariable', Key(), path)
   Show(path)
-  SKIN:Bang('!Refresh', SKIN:ReplaceVariables('#PATH#\\Visualizer'))
+  SKIN:Bang('!Refresh', SKIN:ReplaceVariables('#ROOTCONFIG#\\Visualizer'))
 end
 
 function Initialize()

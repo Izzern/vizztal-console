@@ -8,6 +8,7 @@
 ;together, so they are reported on whichever GPU is picked in Settings
 ;(and once, on GPU 0, for Combined).
 
+[Variables]
 ;Name shown in the gauges' tooltips
 SourceName=Built-in
 

@@ -2,7 +2,7 @@
 @includeHardware=#@#Gauges\Settings\VariablesHardware.inc
 @includeUserVars=#@#Visualizer\Settings\VariablesUser.inc
 @includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##PATH#\Settings\Defaults\Default.inc
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
 
 [SelectionFrame]
 Meter=Image
@@ -81,7 +81,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#ScaleVis#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleVis "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\visualizer"]
+OnSubmitAction=[!WriteKeyValue Variables ScaleVis "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
 OnDismissAction=[!TextEdit:Reset MeterScaleValue]
 AntiAlias=1
 ToolTipType=1
@@ -200,7 +200,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#Bands#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables Bands "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\visualizer"]
+OnSubmitAction=[!WriteKeyValue Variables Bands "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
 OnDismissAction=[!TextEdit:Reset MeterBandsValue]
 AntiAlias=1
 ToolTipType=1
@@ -245,7 +245,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#FreqMin#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables FreqMin "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\visualizer"]
+OnSubmitAction=[!WriteKeyValue Variables FreqMin "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
 OnDismissAction=[!TextEdit:Reset MeterFreqMinValue]
 AntiAlias=1
 ToolTipType=1
@@ -290,7 +290,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#FreqMax#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables FreqMax "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\visualizer"]
+OnSubmitAction=[!WriteKeyValue Variables FreqMax "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
 OnDismissAction=[!TextEdit:Reset MeterFreqMaxValue]
 AntiAlias=1
 ToolTipType=1
@@ -335,7 +335,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#GainUser#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables GainUser "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\visualizer"]
+OnSubmitAction=[!WriteKeyValue Variables GainUser "[$Input]" "#@#\Visualizer\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\visualizer"]
 OnDismissAction=[!TextEdit:Reset MeterGainUserValue]
 AntiAlias=1
 ToolTipType=1
@@ -482,7 +482,7 @@ H=(#ButtonBottomH# * 2)
 Text="Reset"
 AntiAlias=1
 Hidden=1
-LeftMouseDownAction=[!CommandMeasure ResetVisualizer "Reset()"][!Refresh "#PATH#\Visualizer"][!Refresh]
+LeftMouseDownAction=[!CommandMeasure ResetVisualizer "Reset()"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh]
 LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Redraw]
 MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
 
@@ -560,7 +560,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!CommandMeasure SpectrumScript "Initialize()"][!WriteKeyValue Variables Selection "Spectrum" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#PATH#\Visualizer" "Visualizer.ini"][!Refresh "#PATH#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!CommandMeasure SpectrumScript "Initialize()"][!WriteKeyValue Variables Selection "Spectrum" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Bars that rise with each frequency band."
 
@@ -576,7 +576,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Spectrogram" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#PATH#\Visualizer" "Visualizer.ini"][!Refresh "#PATH#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Spectrogram" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="A scrolling picture of the music: color shows loudness."
 
@@ -592,7 +592,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Wave" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#PATH#\Visualizer" "Visualizer.ini"][!Refresh "#PATH#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Wave" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="A line that follows the sound wave."
 
@@ -608,7 +608,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!CommandMeasure PeaksScript "Initialize()"][!WriteKeyValue Variables Selection "Peaks" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#PATH#\Visualizer" "Visualizer.ini"][!Refresh "#PATH#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!CommandMeasure PeaksScript "Initialize()"][!WriteKeyValue Variables Selection "Peaks" "#@#Visualizer\Settings\VariablesUser.user.inc"][!ActivateConfig "#ROOTCONFIG#\Visualizer" "Visualizer.ini"][!Refresh "#ROOTCONFIG#\Visualizer"][!Refresh][!HideMeterGroup "VisDrop"][!UpdateMeter *][!Redraw]
 
 ;=================================================================
 ;------------------------ Loading Window -------------------------
@@ -629,7 +629,7 @@ Disabled=1
 Measure=Calc
 Formula=MeasureCountdown
 IfEqualValue=360
-IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#PATH#\visualizer"][!Refresh]
+IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#ROOTCONFIG#\visualizer"][!Refresh]
 DynamicVariables=1
 
 [ContainerLoadingBG]

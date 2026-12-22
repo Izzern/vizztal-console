@@ -161,7 +161,12 @@ end
 -- The Visualizer's one "background style" (BGType: Image, Gradient or Color)
 -- became two settings: Fill (FillType: how the visualizer is colored) and
 -- Background (BGType: None, Color or Image, what sits behind it). Turn the
--- old setting into the pair that looks the same, once.
+-- old setting into the pair that looks the same, once. The style and the fill
+-- picture are saved too if they weren't, because their defaults have changed.
+--
+-- VisualizerFormat=2 marks a file that needs no upgrade. A file with no
+-- settings yet (a fresh install, or after Restore Default Settings) only gets
+-- the mark, so the shipped defaults apply.
 local FILL_FROM = {
   Spectrum = { Image = 'Picture', Gradient = 'Gradient', Color = 'Solid' },
   Peaks = { Image = 'Picture', Gradient = 'Gradient', Color = 'Solid' },
@@ -179,7 +184,8 @@ function UpgradeVisualizerFill(resources)
     return ('\n' .. text):match('\n%s*' .. key .. '%s*=%s*([^\r\n]-)%s*\r?\n')
       or ('\n' .. text):match('\n%s*' .. key .. '%s*=%s*([^\r\n]-)%s*$')
   end
-  if Value('FillType') then return false end
+  if Value('FillType') or Value('VisualizerFormat') then return false end
+  local fresh = not ('\n' .. text):find('\n%s*[%w_]+%s*=')
 
   local selection = Value('Selection') or 'Spectrogram'
   local old = Value('BGType') or 'Image'
@@ -195,8 +201,13 @@ function UpgradeVisualizerFill(resources)
     if key ~= 'BGType' then table.insert(out, line) end
   end
   while #out > 0 and out[#out]:match('^%s*$') do table.remove(out) end
-  table.insert(out, 'FillType=' .. fill)
-  table.insert(out, 'BGType=' .. bg)
+  if not fresh then
+    if not Value('Selection') then table.insert(out, 'Selection=' .. selection) end
+    if not Value('FillImage') then table.insert(out, 'FillImage=#BGImage#') end
+    table.insert(out, 'FillType=' .. fill)
+    table.insert(out, 'BGType=' .. bg)
+  end
+  table.insert(out, 'VisualizerFormat=2')
 
   file = io.open(path, 'w')
   if not file then return false end
@@ -209,6 +220,7 @@ end
 --  * The two Chronometer layouts became one, Analog (drawn hands you can color).
 --  * Text colors became R,G,B with the transparency set apart (TextAlpha), so
 --    a saved R,G,B,A text color loses its fourth number.
+--  * The TR LCD font was never included, so a Clock set to it uses DSEG.
 local CLOCK_COLORS = {
   FontColorTime = true, FontColorSeconds = true, FontColorDate = true,
   FontEffectColorTime = true, FontEffectColorSeconds = true, FontEffectColorDate = true,
@@ -243,6 +255,9 @@ function UpgradeClock(resources)
   local b = Rewrite(resources .. 'Clock\\Settings\\VariablesClock.user.inc', function(line)
     local key, r, g, bl = line:match('^%s*([%w_]+)%s*=%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*,%s*%d+%s*$')
     if key and CLOCK_COLORS[key] then return key .. '=' .. r .. ',' .. g .. ',' .. bl end
+    local font, value = line:match('^%s*(Font%a+)%s*=%s*(.-)%s*$')
+    if font and font:find('^FontFace') and value == 'TR LCD' then return font .. '=DSEG7 Classic' end
+    if font and font:find('^FontKey') and value == 'TRLCD' then return font .. '=DSEG' end
     return line
   end)
   return a or b

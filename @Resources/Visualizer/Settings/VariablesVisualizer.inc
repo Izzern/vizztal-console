@@ -75,7 +75,7 @@ BackHiddenImage=0
 ;------------------------------ Fill -----------------------------
 ;FillType is how the bars, the Peaks area and the Spectrogram are colored:
 ;Solid (BarColor, the Main Color), Gradient (GradientBottom, Middle, Top),
-;Picture (BGImage shows through the bars) or Classic (a rainbow).
+;Picture (FillImage shows through the bars) or Classic (a rainbow).
 ;The Wave always uses the Main Color. Looked up as [#FillHidden[#FillType]]
 ;and so on by the generated Spectrum and Peaks files.
 FillContainerSolid=

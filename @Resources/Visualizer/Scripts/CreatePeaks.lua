@@ -189,7 +189,7 @@ local function Peaks(bands)
   -- Bottom-left corner of the background, like the Spectrogram's gear
   t[#t + 1] = 'X=0'
   t[#t + 1] = 'Y=(#BarHeight# - (22 * #ScaleVis#))'
-  t[#t + 1] = 'LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\\Settings\\Panels\\VisualizerSystem" "#@#Settings\\Selection.user.inc"][!ToggleConfig "#Path#\\Settings" "Settings.ini"]'
+  t[#t + 1] = 'LeftMouseUpAction=[!WriteKeyValue Variables Selection "Visualizer\\Settings\\Panels\\VisualizerSystem" "#@#Settings\\Selection.user.inc"][!ToggleConfig "#ROOTCONFIG#\\Settings" "Settings.ini"]'
   t[#t + 1] = ''
 
   -- Invisible spacers that hold the skin at a fixed size, so it doesn't grow

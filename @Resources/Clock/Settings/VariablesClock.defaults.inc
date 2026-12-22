@@ -124,7 +124,7 @@ FontKeyCompactForecast=SquareSansSerif7
 
 ; ---------- Compact clock fonts ----------
 ; Each time font has its own hand-tuned layout, in pixels at Scale 1, the
-; way the original TR LCD and Square Sans Serif 7 layouts were made. Change
+; way the original Square Sans Serif 7 layout was made. Change
 ; these numbers to move things (in VariablesClock.user.inc to keep them).
 ;   TextFace    font of the date and AM/PM
 ;   Time<...>   size (pt), letter spacing before|after each digit, and the
@@ -134,25 +134,8 @@ FontKeyCompactForecast=SquareSansSerif7
 ;   AmPmY       top of AM/PM, under the seconds
 ;   SecStyle    BOLD or NORMAL for the seconds and AM/PM
 ;   Date<...>   date size (pt), its bottom (Y) and its format
-; The date uses the time's font, except with DSEG. TR LCD and Square Sans Serif 7 are wide,
-; so they get the short date.
-; TRLCD: Your original Compact + Forecast layout.
-FontTextFaceTRLCD=TR LCD
-FontTimeSizeTRLCD=28
-FontTimeSpaceLTRLCD=4
-FontTimeSpaceRTRLCD=2
-FontTimeXTRLCD=90
-FontTimeYTRLCD=0
-FontBlinkXTRLCD=92.25
-FontBlinkYTRLCD=-5
-FontSecSizeTRLCD=13
-FontSecXTRLCD=181
-FontSecYTRLCD=3
-FontAmPmYTRLCD=20
-FontSecStyleTRLCD=BOLD
-FontDateSizeTRLCD=11
-FontDateYTRLCD=60
-FontDateFmtTRLCD=%a, %b %#d, %Y
+; The date uses the time's font, except with DSEG. Square Sans Serif 7 is wide,
+; so it gets the short date.
 ; SquareSansSerif7: The original Compact layout.
 FontTextFaceSquareSansSerif7=Square Sans Serif 7
 FontTimeSizeSquareSansSerif7=35
@@ -170,7 +153,7 @@ FontSecStyleSquareSansSerif7=BOLD
 FontDateSizeSquareSansSerif7=11
 FontDateYSquareSansSerif7=57
 FontDateFmtSquareSansSerif7=%a, %b %#d, %Y
-; DSEG: Matched to the TR LCD layout. Its comma takes a whole digit, so the date has periods and wide gaps.
+; DSEG: An LCD look. Its comma takes a whole digit, so the date has periods and wide gaps.
 FontTextFaceDSEG=DSEG14 Classic
 FontTimeSizeDSEG=24
 FontTimeSpaceLDSEG=4.5
@@ -187,7 +170,7 @@ FontSecStyleDSEG=BOLD
 FontDateSizeDSEG=10
 FontDateYDSEG=59
 FontDateFmtDSEG=%a.   %b.   %#d.   %Y
-; SegoeUI: Matched to the TR LCD layout.
+; SegoeUI: Matched to the DSEG layout.
 FontTextFaceSegoeUI=Segoe UI
 FontTimeSizeSegoeUI=32
 FontTimeSpaceLSegoeUI=4
@@ -204,7 +187,7 @@ FontSecStyleSegoeUI=NORMAL
 FontDateSizeSegoeUI=10
 FontDateYSegoeUI=59
 FontDateFmtSegoeUI=%A, %B %#d, %Y
-; Roboto: Matched to the TR LCD layout.
+; Roboto: Matched to the DSEG layout.
 FontTextFaceRoboto=Roboto
 FontTimeSizeRoboto=32
 FontTimeSpaceLRoboto=4.5

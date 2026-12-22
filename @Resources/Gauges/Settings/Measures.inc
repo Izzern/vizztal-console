@@ -28,7 +28,7 @@ Parameter=-NoProfile -ExecutionPolicy Bypass -Command "& '#@#Gauges\Scripts\HWiN
 OutputType=ANSI
 UpdateDivider=-1
 DynamicVariables=1
-FinishAction=[!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"][!Refresh]
+FinishAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!Refresh]
 
 [];===============================================================
 ;------------------------ Shown readings -------------------------

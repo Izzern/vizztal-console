@@ -22,7 +22,7 @@ ImageTint=#NetIconTint#
 H=#IconSquareH#
 x=#IconSquareX#
 y=(17 * #ScaleGauge#)
-LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\GaugesSystem" "#@#Settings\Selection.user.inc"][!ToggleConfig "#Path#\Settings" "Settings.ini"]
+LeftMouseUpAction=[!WriteKeyValue Variables Selection "Gauges\Settings\Panels\GaugesSystem" "#@#Settings\Selection.user.inc"][!ToggleConfig "#ROOTCONFIG#\Settings" "Settings.ini"]
 
 ToolTipType=1
 ToolTipTitle="Network Adapter Information"

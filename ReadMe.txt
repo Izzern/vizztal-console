@@ -18,7 +18,8 @@ LuaJIT) and will not work on 4.5.
 
 What's new: see CHANGELOG.md.
 
-These skins are a simple, easily customized system monitor. They
+Vizztal Console (formerly MSIA Dashboard Gauges) is a simple, easily
+customized system monitor. The skins go in a folder named Vizztal. They
 need very little setup, and everything is adjusted in the Settings
 window: click any skin's icon to open it.
 
@@ -56,8 +57,8 @@ Both read Windows directly, so they work with any data source.
 
 The Welcome skin finds your CPU, GPU, RAM and network adapters each
 time it opens or refreshes, and saves them for the gauges. If a
-device is missing later, or you move or rename the skin folder,
-click Set Variables in Settings > Monitor > System.
+device is missing later, click Set Variables in Settings > Monitor >
+System.
 
 =================================================================
 ----------------------------- Settings --------------------------

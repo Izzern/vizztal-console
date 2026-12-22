@@ -39,7 +39,7 @@ ImageTint=#NetIconTint#
 H=(40 * #ScaleGauge#)
 X=(4 * #ScaleGauge#)
 Y=(10 * #ScaleGauge#)
-LeftMouseDownAction=[!ToggleConfig "#Path#\Settings" "Settings.ini"]
+LeftMouseDownAction=[!ToggleConfig "#ROOTCONFIG#\Settings" "Settings.ini"]
 
 ToolTipTitle=Network Adapter Information
 ToolTipType=1

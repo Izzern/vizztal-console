@@ -5,7 +5,7 @@
 @includeMeasures=#@#Gauges\Settings\Measures.inc
 @includeSettingsStyle=#@#Gauges\Styles\DefaultStyle.inc
 @includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##PATH#\Settings\Defaults\Default.inc
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
 DefaultWindowPath=
 
 [SelectionFrame]
@@ -84,7 +84,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#ScaleGauge#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleGauge "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"]
+OnSubmitAction=[!WriteKeyValue Variables ScaleGauge "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 OnDismissAction=[!TextEdit:Reset MeterScaleValue]
 AntiAlias=1
 ToolTipType=1
@@ -177,7 +177,7 @@ Y=#BoxValueMdSpacingY#r
 InitialText=#MaxAdapterSpeed#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables MaxAdapterSpeed "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\network usage"]
+OnSubmitAction=[!WriteKeyValue Variables MaxAdapterSpeed "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 OnDismissAction=[!TextEdit:Reset MeterMaxAdapterSpeedValue]
 AntiAlias=1
 ToolTipType=1
@@ -293,7 +293,7 @@ MaxLength=12
 InputFilter=RegExp
 InputRegExp=[A-Za-z]*
 InputCase=Upper
-OnSubmitAction=[!WriteKeyValue Variables DiskDrives "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\disk usage"]
+OnSubmitAction=[!WriteKeyValue Variables DiskDrives "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\disk usage"]
 OnDismissAction=[!TextEdit:Reset MeterDiskDriveValue]
 AntiAlias=1
 ToolTipType=1
@@ -379,7 +379,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[MeasureColor]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[MeasureColor]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"][!HideMeterGroup "DropDown"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Gauge" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "30" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "24" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "[MeasureColor]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "[MeasureColor]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!HideMeterGroup "DropDown"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Round gauges with a filling arc."
 
@@ -394,7 +394,7 @@ ClipString=1
 AntiAlias=1
 DynamicVariables=1
 Hidden=1
-LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Honeycomb" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "25" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "20" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "255,255,255,240" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "255,255,255,240" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"][!HideMeterGroup "DropDown"][!UpdateMeter *][!Redraw]
+LeftMouseUpAction=[!WriteKeyValue Variables ActiveStyle "Honeycomb" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeX "25" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables TextGaugeY "20" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorPerct "255,255,255,240" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables FontColorTemp "255,255,255,240" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!HideMeterGroup "DropDown"][!UpdateMeter *][!Redraw]
 ToolTipType=1
 ToolTipText="Hexagon tiles that fill with color."
 
@@ -582,7 +582,7 @@ Hidden=1
 ToolTipType=1
 ToolTipText="Finds your CPU, GPU, RAM and network adapters again.#CRLF#Use it if a device is missing or you moved or renamed the skin folder."
 LeftMouseUpAction=[!CommandMeasure HardwareScript "Run"][!EnableMeasure "MeasureCountdown"][!ShowMeterGroup LoadingAnimation][!Redraw]
-;[!Delay 6000][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"]
+;[!Delay 6000][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 MouseLeaveAction=[!ShowMeter ScriptButton][!HideMeter ScriptButtonActive][!Redraw]
 
 ;=================================================================
@@ -672,7 +672,7 @@ LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Re
 MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
 
 [Defaults]
-@includeDefaults=#SKINSPATH##PATH#\Settings\Defaults\Default.inc
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
 
 ;------------------------- Close Button --------------------------
 [ContainerResetClose]
@@ -736,7 +736,7 @@ Disabled=1
 Measure=Calc
 Formula=MeasureCountdown
 IfEqualValue=360
-IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"][!Refresh]
+IfEqualAction=[!HideMeterGroup LoadingAnimation][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"][!Refresh]
 DynamicVariables=1
 
 [ContainerLoadingBG]
@@ -808,7 +808,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables GPUState "0" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "Combined GPUs" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#TotalVRAM#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\FPS Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables GPUState "0" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "Combined GPUs" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#TotalVRAM#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 ToolTipType=1
 ToolTipText="All GPUs together: average load, total VRAM."
 
@@ -823,7 +823,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables GPUState "1" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU1Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM1#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\FPS Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables GPUState "1" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU1Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM1#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 
 [GPUDropItem2]
 Meter=String
@@ -836,7 +836,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables GPUState "2" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU2Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM2#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\FPS Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables GPUState "2" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU2Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM2#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 
 [GPUDropItem3]
 Meter=String
@@ -849,7 +849,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables GPUState "3" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU3Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM3#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\FPS Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables GPUState "3" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU3Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM3#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 
 [GPUDropItem4]
 Meter=String
@@ -862,7 +862,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables GPUState "4" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU4Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM4#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\FPS Counter"]
+LeftMouseUpAction=[!WriteKeyValue Variables GPUState "4" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU4Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM4#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "GPUDrop"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 
 ;=================================================================
 ;----------------- Network Dropdown List (Overlay) ---------------
@@ -902,7 +902,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "1" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net1Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net1Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net1IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net1Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net1DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "1" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net1Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net1Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net1IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net1Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net1DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 [NetDropItem2]
 Meter=String
@@ -915,7 +915,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "2" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net2Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net2Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net2IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net2Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net2DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "2" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net2Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net2Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net2IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net2Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net2DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 [NetDropItem3]
 Meter=String
@@ -928,7 +928,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "3" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net3Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net3Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net3IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net3Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net3DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "3" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net3Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net3Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net3IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net3Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net3DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 [NetDropItem4]
 Meter=String
@@ -941,7 +941,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "4" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net4Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net4Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net4IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net4Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net4DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "4" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net4Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net4Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net4IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net4Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net4DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 [NetDropItem5]
 Meter=String
@@ -954,7 +954,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "5" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net5Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net5Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net5IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net5Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net5DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "5" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net5Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net5Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net5IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net5Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net5DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 [NetDropItem6]
 Meter=String
@@ -967,7 +967,7 @@ ClipString=1
 AntiAlias=1
 Hidden=1
 DynamicVariables=1
-LeftMouseUpAction=[!WriteKeyValue Variables NetState "6" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net6Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net6Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net6IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net6Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net6DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#PATH#\network usage"]
+LeftMouseUpAction=[!WriteKeyValue Variables NetState "6" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetInterface "#Net6Index#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterNameSelection "#Net6Name#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterIPSelection "#Net6IP#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterConnSelection "#Net6Conn#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables NetAdapterDNSSelection "#Net6DNS#" "#@#\Gauges\Settings\VariablesUser.user.inc"][!HideMeterGroup "NetDrop"][!Refresh][!Refresh "#ROOTCONFIG#\network usage"]
 
 ;--------------------- Data Source drop-down list ---------------------
 ; Kept at the end so the open list draws on top of the rows below it.
@@ -994,7 +994,7 @@ DynamicVariables=1
 ToolTipType=1
 ToolTipTitle=Built-in
 ToolTipText="Rainmeter only. No extra apps.#CRLF#No GPU temperature, clock, power, fan or FPS."
-LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "BuiltIn" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"]
+LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "BuiltIn" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 
 [DSDropAfterburner]
 Meter=String
@@ -1010,7 +1010,7 @@ DynamicVariables=1
 ToolTipType=1
 ToolTipTitle=Afterburner
 ToolTipText="MSI Afterburner + RivaTuner (for FPS)#CRLF#and the 64-bit MSIAfterburner plugin."
-LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "Afterburner" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\cpu usage"][!Refresh "#PATH#\gpu usage"][!Refresh "#PATH#\cpu temp"][!Refresh "#PATH#\gpu temp"][!Refresh "#PATH#\memory Usage"][!Refresh "#PATH#\disk usage"][!Refresh "#PATH#\battery"][!Refresh "#PATH#\network usage"][!Refresh "#PATH#\fps Counter"]
+LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "Afterburner" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\memory Usage"][!Refresh "#ROOTCONFIG#\disk usage"][!Refresh "#ROOTCONFIG#\battery"][!Refresh "#ROOTCONFIG#\network usage"][!Refresh "#ROOTCONFIG#\fps Counter"]
 
 [DSDropHWiNFO]
 Meter=String

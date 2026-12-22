@@ -4,6 +4,7 @@
 ;Needs MSI Afterburner running, RivaTuner Statistics Server for FPS,
 ;and the 64-bit MSIAfterburner.dll plugin in Rainmeter's Plugins folder.
 
+[Variables]
 ;Name shown in the gauges' tooltips
 SourceName=MSI Afterburner
 

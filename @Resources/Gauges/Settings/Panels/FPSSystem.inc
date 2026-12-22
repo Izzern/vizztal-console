@@ -5,7 +5,7 @@
 @includeMeasures=#@#Gauges\Settings\Measures.inc
 @includeSettingsStyle=#@#Gauges\Styles\DefaultStyle.inc
 @includeSettingsVars=#@#Settings\SettingsVariables.inc
-@includeDefaults=#SKINSPATH##PATH#\Settings\Defaults\Default.inc
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
 
 [SelectionFrame]
 Meter=Image
@@ -80,7 +80,7 @@ Y=#BoxInputMdSpacingY#r
 InitialText=#ScaleFPS#
 W=#TextEditMdW#
 InputFilter=Decimal
-OnSubmitAction=[!WriteKeyValue Variables ScaleFPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#PATH#\fps Counter"]
+OnSubmitAction=[!WriteKeyValue Variables ScaleFPS "[$Input]" "#@#\Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\fps Counter"]
 OnDismissAction=[!TextEdit:Reset MeterScaleValue]
 AntiAlias=1
 ToolTipType=1
@@ -232,7 +232,7 @@ LeftMouseUpAction=#ShowTips#[!HideMeterGroup Reset][!UpdateMeterGroup Reset][!Re
 MouseLeaveAction=[!ShowMeter ResetButton][!HideMeter ResetButtonActive][!Redraw]
 
 [Defaults]
-@includeDefaults=#SKINSPATH##PATH#\Settings\Defaults\Default.inc
+@includeDefaults=#SKINSPATH##ROOTCONFIG#\Settings\Defaults\Default.inc
 
 ;------------------------- Close Button --------------------------
 [ContainerResetClose]
