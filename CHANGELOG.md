@@ -64,7 +64,7 @@ Needs Rainmeter 5.0 or later (64-bit). Still on Rainmeter 4.5? Use 1.x.
 
 ### Changed
 - The suite is now called **Vizztal Console** (it was MSIA Dashboard Gauges),
-  and its skin folder is `Vizztal`. The Settings and Welcome title pictures show
+  and its skin folder is `Vizztal`. The Settings, Restore Defaults and Welcome title pictures show
   the new name.
 - Skin files no longer end in "MSIA", since they work with every data source:
   `cpu usage MSIA.ini` is now `cpu usage.ini`, and so on for CPU Temp, GPU Usage,
