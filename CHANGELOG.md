@@ -3,6 +3,15 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.2] - 2026-12-24
+
+### Fixed
+- Turning HWiNFO sensors off or on no longer leaves gauges empty. HWiNFO
+  renumbers its readings when that happens, and the gauges now notice and find
+  them again within about 20 seconds.
+- The HWiNFO steps now cover its startup and minimize settings. The gauges are
+  blank unless HWiNFO's Sensors window is open or minimized.
+
 ## [2.0.1] - 2026-12-24
 
 ### Fixed

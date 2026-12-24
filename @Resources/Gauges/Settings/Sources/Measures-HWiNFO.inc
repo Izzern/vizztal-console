@@ -12,33 +12,48 @@
 ;     and Framerate (from the RTSS sensor and/or HWiNFO's own PresentMon).
 ;  3. Pick HWiNFO in Data Source, even if it is already picked (or click
 ;     "Set Variables"). HWiNFO.ps1 finds each reading and writes its number to
-;     VariablesHWiNFO.user.inc. HWiNFO renumbers its list when the ticks
-;     change, so do this again after changing them.
+;     VariablesHWiNFO.user.inc. When the ticks change, HWiNFOWatch.lua
+;     does this again by itself within about 20 seconds.
 ;A reading left at -1 was not found and shows 0.
 
 [Variables]
 ;Name shown in the gauges' tooltips
 SourceName=HWiNFO
-;Version of the search in HWiNFO.ps1 these measures need
-HWiSearchNeeded=2
+;The list HWiNFOWatch sees now, for HWiNFOAutoSearch
+HWiListNow=
 @IncludeHWiNFO=#@#Gauges\Settings\VariablesHWiNFO.inc
 
-[HWiNFOSearchVersion] ;Searches again by itself, once, when the saved numbers come from an older version
-Measure=Calc
-Formula=#HWiSearch#
-UpdateDivider=-1
-IfCondition=HWiNFOSearchVersion < #HWiSearchNeeded#
-IfTrueAction=[!CommandMeasure HWiNFOAutoSearch "Run"]
+[HWiNFOWatch] ;Searches again by itself when HWiNFO's list changes, or after an update
+Measure=Script
+ScriptFile=#@#Gauges\Scripts\HWiNFOWatch.lua
+UpdateDivider=8
 
-[HWiNFOAutoSearch] ;Refreshes only its own skin, and only when the numbers were saved
+[HWiNFOList] ;Names of all values HWiNFO reports. Only updated by HWiNFOWatch.
+Measure=Registry
+RegHKey=#HWiRegHKey#
+RegKey=SOFTWARE\HWiNFO64\VSB
+OutputType=ValueList
+UpdateDivider=-1
+DynamicVariables=1
+
+[HWiNFOProbe] ;One value, picked by HWiNFOWatch
+Measure=Registry
+RegHKey=#HWiRegHKey#
+RegKey=SOFTWARE\HWiNFO64\VSB
+RegValue=Label0
+UpdateDivider=-1
+DynamicVariables=1
+
+[HWiNFOAutoSearch] ;Run by HWiNFOWatch. Refreshes the gauges only when the numbers were saved.
 Measure=RunCommand
 Program=PowerShell
-Parameter=-NoProfile -ExecutionPolicy Bypass -Command "& '#@#Gauges\Scripts\HWiNFO.ps1'"
+Parameter=-NoProfile -ExecutionPolicy Bypass -Command "& '#@#Gauges\Scripts\HWiNFO.ps1' -List '#HWiListNow#'"
 OutputType=ANSI
 UpdateDivider=-1
+DynamicVariables=1
 FinishAction=[!UpdateMeasure HWiNFOAutoSearch]
 IfMatch=Saved
-IfMatchAction=[!Refresh]
+IfMatchAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\cpu temp"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\fps Counter"]
 
 [HWiNFOFound] ;1 once any CPU or GPU load or temperature was found. Settings > System shows a hint at 0.
 Measure=Calc

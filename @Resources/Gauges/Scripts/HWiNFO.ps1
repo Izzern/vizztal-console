@@ -4,6 +4,9 @@
 # Readings that are not found are written as -1 and show 0 in the gauges.
 # When HWiNFO reports nothing at all (it is closed, say), the saved indexes are left alone.
 
+# HWiNFOWatch.lua passes the number it worked out for the list it saw.
+param([string]$List = '')
+
 $scriptFolder = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $variableFilePath = Join-Path -Path (Split-Path -Parent $scriptFolder) -ChildPath 'Settings\VariablesHWiNFO.user.inc'
 
@@ -99,9 +102,19 @@ for ($n = 0; $n -le 3; $n++) {
     $vars["HWiGPU${n}VRAM"]  = Find-Index $gpu @('^GPU Memory Allocated$', '^GPU D3D Memory Dedicated$', '^GPU Memory Used$')
 }
 
-# Last on purpose: a half-written file then counts as old, and the gauge searches again.
-# Raise this and HWiSearchNeeded in Measures-HWiNFO.inc together to make everyone search again.
-$vars['HWiSearch'] = 2
+# A number that stands for this list, so HWiNFOWatch.lua can tell when it changes.
+# Keep this the same as ReadList in that file, including VERSION.
+[long]$hash = 3
+foreach ($e in $entries) {
+    if ($e.Sensor -match 'RTSS|RivaTuner|\.exe\]|PresentMon') { continue }
+    foreach ($char in "$($e.Index)|$($e.Sensor)|$($e.Label)`n".ToCharArray()) {
+        if ([int]$char -lt 128) { $hash = ($hash * 31 + [int]$char) % 2147483647 }
+    }
+}
+# HWiNFO was still rewriting its list. Save nothing: HWiNFOWatch.lua tries again.
+if ($List -and $List -ne "$hash") { return }
+# Last on purpose: a half-written file then counts as changed, and the gauge searches again.
+$vars['HWiList'] = $hash
 
 $lines = @(
     ';======================================',
@@ -116,7 +129,7 @@ foreach ($k in $vars.Keys) { $lines += "$k=$($vars[$k])" }
 $newContent = $lines -join "`r`n"
 # After an update every gauge searches at the same moment, so the file can be busy: try for a few seconds.
 # Only write when something changed, so Rainmeter does not refresh skins for nothing.
-# "Saved" tells [HWiNFOAutoSearch] to refresh. It must not refresh otherwise, or it would loop.
+# "Saved" tells [HWiNFOAutoSearch] to refresh the gauges.
 for ($try = 1; $try -le 20; $try++) {
     try {
         $oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $variableFilePath -Raw -ErrorAction Stop) } else { '' }

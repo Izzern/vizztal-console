@@ -4,7 +4,7 @@
 
 Author: Izzern
 
-Version 2.0.1
+Version 2.0.2
 
 Needs Rainmeter 5.0 or later, on 64-bit Windows 10 (version 1903 or
 later) or Windows 11. It will not work on older Rainmeter versions.
@@ -140,10 +140,25 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
                 CPU Package Power, CPU (Tctl/Tdie) or CPU Package,
                 GPU Temperature, GPU Core Load, GPU Clock, GPU Power,
                 GPU Fan [%], GPU Memory Allocated and Framerate.
-             4. Click OK and leave HWiNFO running.
-             5. Pick HWiNFO in Data Source, even if it is already
-                picked. The readings are found automatically. Do this
-                again whenever you change what is ticked.
+             4. Click OK. In HWiNFO's main Settings (right-click its
+                icon by the clock), tick "Minimize Sensors instead of
+                closing" and click OK. HWiNFO only reports readings
+                while its Sensors window is open or minimized, so the
+                gauges go blank if that window is really closed.
+                On the same page, tick "Show Sensors on Startup" and
+                "Minimize Sensors on Startup". Without the first one,
+                the gauges stay blank after HWiNFO restarts until you
+                open its Sensors window. (If you start HWiNFO with
+                "Sensors-only" ticked, it opens them anyway.)
+                Optional: "Auto Start" opens HWiNFO with Windows, and
+                "Minimize Main Window on Startup" keeps it out of the
+                way.
+             5. Leave HWiNFO running.
+             6. Pick HWiNFO in Data Source, even if it is already
+                picked. The readings are found automatically.
+             If you tick or turn off sensors later, the gauges catch
+             up by themselves in about 20 seconds. If one stays empty,
+             pick HWiNFO in Data Source again.
 
 If you have more than one GPU, pick it in Settings > Monitor >
 System > GPU. For the Network gauge, type your connection's top
