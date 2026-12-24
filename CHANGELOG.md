@@ -11,6 +11,7 @@ All notable changes to this skin suite. The format follows
 - Settings > Monitor > System now says so when HWiNFO is picked but no readings
   were found, instead of leaving the gauges blank without a reason.
 - The CPU clock is found when HWiNFO lists it as "Core Clocks".
+- Laptop GPUs, which HWiNFO lists as "dGPU" or "iGPU", are found too.
 
 ## [2.0] - 2026-12-22
 

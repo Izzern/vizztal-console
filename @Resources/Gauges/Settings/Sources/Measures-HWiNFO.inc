@@ -5,8 +5,8 @@
 ;works with free HWiNFO and needs no plugin. Setup:
 ;  1. In HWiNFO's Sensors window, click Configure Sensors (the gear), open the
 ;     HWiNFO Gadget tab and tick "Enable reporting to Gadget".
-;  2. On the same tab, select each reading below and tick
-;     "Report value in Gadget": Total CPU Usage, Core Clocks or Core 0 Clock,
+;  2. On the same tab, click each reading below in the list and tick
+;     "Report value in Gadget" under the list: Total CPU Usage, Core Clocks or Core 0 Clock,
 ;     CPU Package Power, CPU (Tctl/Tdie) or CPU Package, GPU Temperature,
 ;     GPU Core Load, GPU Clock, GPU Power, GPU Fan [%], GPU Memory Allocated,
 ;     and Framerate (from the RTSS sensor and/or HWiNFO's own PresentMon).

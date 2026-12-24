@@ -30,7 +30,7 @@ if ($key) {
 }
 $entries = $entries | Sort-Object Index
 
-# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..."; 0 if none
+# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..." (laptops use dGPU and iGPU); 0 if none
 function Get-GpuNumber($sensor) {
     if ($sensor -match '\[#(\d+)\]') { return [int]$Matches[1] }
     return 0
@@ -46,7 +46,7 @@ function Find-Index($list, [string[]]$patterns, [string]$unit = '') {
     return -1
 }
 
-$cpu = $entries | Where-Object { $_.Sensor -notmatch '^GPU' }
+$cpu = $entries | Where-Object { $_.Sensor -notmatch '^[di]?GPU' }
 $vars = [ordered]@{}
 $vars['HWiRegHKey']  = $hive
 $rtss = $entries | Where-Object { $_.Sensor -match 'RTSS|RivaTuner' }
@@ -59,7 +59,7 @@ $vars['HWiCPUPower'] = Find-Index $cpu @('^CPU Package Power$', '^CPU PPT$')
 $vars['HWiCPUTemp']  = Find-Index $cpu @('^CPU \(Tctl/Tdie\)$', '^CPU Package$', '^CPU Die \(average\)$', '^Core Max$', '^CPU$')
 
 for ($n = 0; $n -le 3; $n++) {
-    $gpu = $entries | Where-Object { $_.Sensor -match '^GPU' -and (Get-GpuNumber $_.Sensor) -eq $n }
+    $gpu = $entries | Where-Object { $_.Sensor -match '^[di]?GPU' -and (Get-GpuNumber $_.Sensor) -eq $n }
     $vars["HWiGPU${n}Load"]  = Find-Index $gpu @('^GPU Core Load$', '^GPU Utilization$', '^GPU D3D Usage$')
     $vars["HWiGPU${n}Clock"] = Find-Index $gpu @('^GPU Clock$', '^GPU Core Clock$')
     $vars["HWiGPU${n}Power"] = Find-Index $gpu @('^GPU Power$', '^Total Board Power', '^GPU ASIC Power$', '^Total Graphics Power')

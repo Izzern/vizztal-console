@@ -132,9 +132,11 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
              Works with free HWiNFO, no plugin needed:
              1. In HWiNFO's Sensors window, click Configure Sensors
                 (the gear) and open the HWiNFO Gadget tab.
-             2. Tick "Enable reporting to Gadget".
-             3. Ctrl-click these readings, then tick "Report value in
-                Gadget": Total CPU Usage, Core Clocks or Core 0 Clock,
+             2. Below the list, tick "Enable reporting to Gadget".
+             3. Click a reading in the list, then tick "Report value
+                in Gadget" below the list. Its Sidebar column changes
+                to Yes. Do this for each of these (Ctrl-click selects
+                several at once): Total CPU Usage, Core Clocks or Core 0 Clock,
                 CPU Package Power, CPU (Tctl/Tdie) or CPU Package,
                 GPU Temperature, GPU Core Load, GPU Clock, GPU Power,
                 GPU Fan [%], GPU Memory Allocated and Framerate.
