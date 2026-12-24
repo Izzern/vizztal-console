@@ -45,11 +45,6 @@ Measure=Calc
 Formula=(Max(Max(Max(#HWiCPULoad#, #HWiCPUTemp#), Max(#HWiGPU0Load#, #HWiGPU0Temp#)), Max(Max(#HWiGPU1Load#, #HWiGPU1Temp#), Max(Max(#HWiGPU2Load#, #HWiGPU2Temp#), Max(#HWiGPU3Load#, #HWiGPU3Temp#)))) >= 0) ? 1 : 0
 UpdateDivider=-1
 
-[HWiNFOFanFound] ;1 when the picked GPU's fan speed was found, so its tooltip can show a real 0%
-Measure=Calc
-Formula=((#GPUState# = 0) ? Max(Max(#HWiGPU0Fan#, #HWiGPU1Fan#), Max(#HWiGPU2Fan#, #HWiGPU3Fan#)) : ((#GPUState# = 1) ? #HWiGPU0Fan# : ((#GPUState# = 2) ? #HWiGPU1Fan# : ((#GPUState# = 3) ? #HWiGPU2Fan# : #HWiGPU3Fan#)))) >= 0
-UpdateDivider=-1
-
 [MeasureFPSRTSS] ;Framerate from RivaTuner, through HWiNFO
 Measure=Registry
 RegHKey=#HWiRegHKey#
