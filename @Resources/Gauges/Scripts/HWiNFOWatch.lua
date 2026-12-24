@@ -10,9 +10,10 @@
 -- seconds and at a different moment. The first to see a change searches and
 -- refreshes the rest. PowerShell only runs when the list really changed.
 --
--- 2. The numbers froze. HWiNFO leaves the last value behind when you disable a
--- sensor, or if it crashes. When none of the CPU's (or GPU's) readings have
--- moved for about 10 seconds, its gauges show "--" until one moves again.
+-- 2. The numbers stopped. HWiNFO can leave the last value behind when you disable
+-- a sensor, or if it crashes. When none of the CPU's (or GPU's) readings have
+-- moved for about 10 seconds, its gauges show "--" until one moves again. If
+-- the readings have no number at all, that takes about 2 seconds.
 --
 -- Runs on Rainmeter 5.0 (LuaJIT).
 
@@ -26,11 +27,12 @@ local PART = { ['cpu usage'] = 'CPU', ['cpu temp'] = 'CPU', ['gpu usage'] = 'GPU
 -- Looks in a row without a change before the numbers count as frozen. They are 2 seconds apart.
 local FROZEN_SOON = 5 -- the usual limit
 local FROZEN_LATE = 30 -- until HWiNFO's pace is known, and the most it can ever be
-local NO_CHANGE = '"^~$":""' -- a substitution that never matches
+-- Without the outer quotes: Rainmeter only strips those from a skin file, not from a bang
+local SHOW_DASHES = '^.+$":"--'
 local MAX_TRIES = 3 -- for each change, so a search that keeps failing stops
 
 local slot, lastTurn, last, tried, tries
-local readings, lastValues, same, frozen, gaps, lastLook
+local readings, lastValues, same, frozen, gaps, lastLook, restless, empty
 
 local function Text(measure)
   SKIN:Bang('!UpdateMeasure', measure)
@@ -76,10 +78,10 @@ local function ReadList()
   return string.format('%d', hash), exact or other
 end
 
-local function Watch(variable, measure, isPower)
+local function Watch(variable, measure, isPower, isTemp)
   local index = tonumber(SKIN:GetVariable(variable, '-1')) or -1
   if index < 0 then return end
-  readings[#readings + 1] = { index = index, measure = measure, isPower = isPower }
+  readings[#readings + 1] = { index = index, measure = measure, isPower = isPower, neverZero = isPower or isTemp }
 end
 
 local function ListReadings(part)
@@ -88,13 +90,13 @@ local function ListReadings(part)
     Watch('HWiCPULoad', 'CPUCoreLoadMSIA')
     Watch('HWiCPUClock', 'CPUClockMSIA')
     Watch('HWiCPUPower', 'CPUPowerMSIA', true)
-    Watch('HWiCPUTemp', 'CPUCoreTempMSIA')
+    Watch('HWiCPUTemp', 'CPUCoreTempMSIA', false, true)
   elseif part == 'GPU' then
     local state = tonumber(SKIN:GetVariable('GPUState', '1')) or 1 -- 0 is all GPUs combined
     for gpu = 0, 3 do
       if state == 0 or state == gpu + 1 then
         for _, name in ipairs({ 'Load', 'Clock', 'Power', 'Fan', 'Temp', 'VRAM' }) do
-          Watch('HWiGPU' .. gpu .. name, 'GPU' .. gpu .. name .. 'MSIA', name == 'Power')
+          Watch('HWiGPU' .. gpu .. name, 'GPU' .. gpu .. name .. 'MSIA', name == 'Power', name == 'Temp')
         end
       end
     end
@@ -106,7 +108,7 @@ local function SetFrozen(on)
   for _, reading in ipairs(readings) do
     SKIN:Bang(on and '!DisableMeasure' or '!EnableMeasure', reading.measure)
   end
-  SKIN:Bang('!SetOptionGroup', 'HWiNFOShown', 'Substitute', on and '"^.+$":"--"' or NO_CHANGE)
+  SKIN:Bang('!SetOptionGroup', 'HWiNFOShown', 'Substitute', on and SHOW_DASHES or '')
 end
 
 -- Going by the last few minutes: the usual number of looks between two changes
@@ -127,21 +129,35 @@ end
 
 -- A live sensor can be steady: an idle GPU can sit at 0% and 35 degrees for
 -- minutes. Its power rarely is, because HWiNFO gives that to a thousandth of a
--- watt. So the numbers only count as frozen when a power reading like that is
--- among them and has stopped too.
+-- watt. So the numbers only count as frozen when there has been a power reading
+-- like that, and it has stopped too.
 local function CheckFrozen(turn)
   if #readings == 0 then return end
   -- The PC was asleep: give HWiNFO 20 seconds more to come back
   if lastLook and turn - lastLook > 3 then same = -10 end
   lastLook = turn
 
-  local values, restless = {}, false
+  local values, digits, nonzero, neverZero = {}, false, false, false
   for i, reading in ipairs(readings) do
     -- The gauge has already read these, unless they are switched off because they froze
     values[i] = frozen and Read('ValueRaw' .. reading.index)
       or SKIN:GetMeasure(reading.measure):GetStringValue() or ''
     if reading.isPower and values[i]:find('[.,]%d*[1-9]') then restless = true end
+    if values[i]:find('%d') then digits = true end
+    if values[i]:find('[1-9]') then nonzero = true end
+    if reading.neverZero then neverZero = true end
   end
+
+  -- Nothing but "-", or nothing at all, which Rainmeter reads as 0. An idle GPU's
+  -- load is 0 too, but not its temperature or power.
+  if not digits or (neverZero and not nonzero) then
+    empty = empty + 1
+    if empty >= 2 and not frozen then SetFrozen(true) end
+    lastValues, same = nil, 0
+    return
+  end
+  empty = 0
+
   values = table.concat(values, '|')
   if values ~= lastValues then
     if lastValues and same >= 0 and same + 1 < FROZEN_LATE then
@@ -161,6 +177,7 @@ function Initialize()
   slot = SLOTS[config or '']
   lastTurn, last, tried, tries = nil, nil, nil, 0
   lastValues, same, frozen, gaps, lastLook = nil, 0, false, {}, nil
+  restless, empty = false, 0
   ListReadings(PART[config or ''])
   if not slot then SKIN:Bang('!DisableMeasure', 'HWiNFOWatch') end
 end
