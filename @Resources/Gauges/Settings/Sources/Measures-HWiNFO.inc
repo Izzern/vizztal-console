@@ -19,7 +19,26 @@
 [Variables]
 ;Name shown in the gauges' tooltips
 SourceName=HWiNFO
+;Version of the search in HWiNFO.ps1 these measures need
+HWiSearchNeeded=2
 @IncludeHWiNFO=#@#Gauges\Settings\VariablesHWiNFO.inc
+
+[HWiNFOSearchVersion] ;Searches again by itself, once, when the saved numbers come from an older version
+Measure=Calc
+Formula=#HWiSearch#
+UpdateDivider=-1
+IfCondition=HWiNFOSearchVersion < #HWiSearchNeeded#
+IfTrueAction=[!CommandMeasure HWiNFOAutoSearch "Run"]
+
+[HWiNFOAutoSearch] ;Refreshes only its own skin, and only when the numbers were saved
+Measure=RunCommand
+Program=PowerShell
+Parameter=-NoProfile -ExecutionPolicy Bypass -Command "& '#@#Gauges\Scripts\HWiNFO.ps1'"
+OutputType=ANSI
+UpdateDivider=-1
+FinishAction=[!UpdateMeasure HWiNFOAutoSearch]
+IfMatch=Saved
+IfMatchAction=[!Refresh]
 
 [HWiNFOFound] ;1 once any CPU or GPU load or temperature was found. Settings > System shows a hint at 0.
 Measure=Calc

@@ -15,6 +15,7 @@ All notable changes to this skin suite. The format follows
   sensors to "dGPU" and "iGPU", which left every GPU gauge at "--" or 0%.
 - With more than one GPU, each one's HWiNFO readings are matched by name.
 - CPU usage shows a whole number with HWiNFO.
+- After an update, the gauges look for the HWiNFO readings again by themselves.
 
 ## [2.0] - 2026-12-22
 

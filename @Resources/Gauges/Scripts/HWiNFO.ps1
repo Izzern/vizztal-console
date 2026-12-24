@@ -2,6 +2,7 @@
 # Reads the readings HWiNFO reports to the registry ("Report value in Gadget")
 # and writes the index of each one the gauges use to VariablesHWiNFO.user.inc (your own copy, not in git).
 # Readings that are not found are written as -1 and show 0 in the gauges.
+# When HWiNFO reports nothing at all (it is closed, say), the saved indexes are left alone.
 
 $scriptFolder = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $variableFilePath = Join-Path -Path (Split-Path -Parent $scriptFolder) -ChildPath 'Settings\VariablesHWiNFO.user.inc'
@@ -28,6 +29,7 @@ if ($key) {
         }
     }
 }
+if ($entries.Count -eq 0) { return }
 $entries = $entries | Sort-Object Index
 
 # GPU number from a sensor name such as "GPU [#1]: NVIDIA ..." or "dGPU [#0]: ..." (dGPU and iGPU since HWiNFO 8.46); 0 if none
@@ -48,6 +50,7 @@ function Find-Index($list, [string[]]$patterns, [string]$unit = '') {
 
 $cpu = $entries | Where-Object { $_.Sensor -notmatch '^[di]?GPU' }
 $vars = [ordered]@{}
+$vars['HWiSearch']   = 2 # Raise this and HWiSearchNeeded in Measures-HWiNFO.inc together to make everyone search again
 $vars['HWiRegHKey']  = $hive
 $rtss = $entries | Where-Object { $_.Sensor -match 'RTSS|RivaTuner' }
 $notRtss = $entries | Where-Object { $_.Sensor -notmatch 'RTSS|RivaTuner' }
@@ -113,3 +116,5 @@ $oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $var
 if ($newContent.Trim() -ne $oldContent.Trim()) {
     $newContent | Out-File -FilePath $variableFilePath -Encoding UTF8 -Force
 }
+# Tells [HWiNFOAutoSearch] that the numbers are saved. It must not refresh otherwise, or it would loop.
+if (([string](Get-Content -Path $variableFilePath -Raw)).Trim() -eq $newContent.Trim()) { 'Saved' }
