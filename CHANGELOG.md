@@ -3,7 +3,7 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.2] - Unreleased
+## [2.0.2] - 2026-12-24
 
 ### Fixed
 - Turning HWiNFO sensors off or on no longer leaves gauges empty. HWiNFO
