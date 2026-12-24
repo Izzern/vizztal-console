@@ -130,15 +130,18 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
              (RTSS) when it is running, otherwise from HWiNFO's
              own PresentMon reading. Settings shows which one.
              Works with free HWiNFO, no plugin needed:
-             1. HWiNFO Settings: tick "Enable reporting to Gadget".
-             2. In the Sensors window, right-click each reading and
-                tick "Report value in Gadget": Total CPU Usage,
-                Core Clocks (avg), CPU Package Power, CPU (Tctl/Tdie)
-                or CPU Package, GPU Temperature, GPU Core Load,
-                GPU Clock, GPU Power, GPU Fan [%], GPU Memory
-                Allocated and Framerate.
-             3. Pick HWiNFO in Data Source (or click Set Variables).
-                The readings are found automatically.
+             1. In HWiNFO's Sensors window, click Configure Sensors
+                (the gear) and open the HWiNFO Gadget tab.
+             2. Tick "Enable reporting to Gadget".
+             3. Ctrl-click these readings, then tick "Report value in
+                Gadget": Total CPU Usage, Core Clocks or Core 0 Clock,
+                CPU Package Power, CPU (Tctl/Tdie) or CPU Package,
+                GPU Temperature, GPU Core Load, GPU Clock, GPU Power,
+                GPU Fan [%], GPU Memory Allocated and Framerate.
+             4. Click OK and leave HWiNFO running.
+             5. Pick HWiNFO in Data Source, even if it is already
+                picked. The readings are found automatically. Do this
+                again whenever you change what is ticked.
 
 If you have more than one GPU, pick it in Settings > Monitor >
 System > GPU. For the Network gauge, type your connection's top

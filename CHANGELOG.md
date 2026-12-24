@@ -3,6 +3,15 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- **HWiNFO setup steps** now point to the right place: the HWiNFO Gadget tab
+  under Configure Sensors. The old steps could leave every gauge at "--" or 0%.
+- Settings > Monitor > System now says so when HWiNFO is picked but no readings
+  were found, instead of leaving the gauges blank without a reason.
+- The CPU clock is found when HWiNFO lists it as "Core Clocks".
+
 ## [2.0] - 2026-12-22
 
 Needs Rainmeter 5.0 or later (64-bit).

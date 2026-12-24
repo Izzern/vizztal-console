@@ -466,12 +466,19 @@ LeftMouseUpAction=[!HideMeterGroup "DropDown"][!HideMeterGroup "GPUDrop"][!HideM
 ToolTipType=1
 ToolTipText="Where the gauges get their readings. Hover an option for what it needs."
 
+[MeasureDataSourceNote] ;Where FPS comes from, or a hint when HWiNFO is picked but gives no readings
+Measure=String
+String=#DataSource#:[HWiNFOFound:0]~FPS from: [MeasureFPSSource]
+RegExpSubstitute=1
+Substitute="^HWiNFO:0~.*$":"No readings found. Hover HWiNFO in this list for the steps.","^[^~]*~":""
+DynamicVariables=1
+
 [DataSourceFPSNote]
 Meter=String
 MeterStyle=TextStyle
 X=([DropDownDataSource:X])
 Y=([DropDownDataSource:Y] + (34 * #SettingsScale#))
-Text="FPS from: [MeasureFPSSource]"
+Text="[MeasureDataSourceNote]"
 AntiAlias=1
 DynamicVariables=1
 
@@ -1025,5 +1032,5 @@ Hidden=1
 DynamicVariables=1
 ToolTipType=1
 ToolTipTitle=HWiNFO
-ToolTipText="HWiNFO with "Report value in Gadget" ticked#CRLF#for each reading. Finds them automatically."
+ToolTipText="1. In HWiNFO's Sensors window, click Configure Sensors (the gear).#CRLF#2. On the HWiNFO Gadget tab, tick Enable reporting to Gadget.#CRLF#3. Select each reading and tick Report value in Gadget (list in ReadMe).#CRLF#4. Click OK, keep HWiNFO running, then pick HWiNFO here again."
 LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "HWiNFO" "#@#\Gauges\Settings\VariablesUser.user.inc"][!CommandMeasure HWiNFOScript "Run"]

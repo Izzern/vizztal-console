@@ -3,20 +3,28 @@
 ;=================================================================
 ;Reads HWiNFO's "Report value in Gadget" values from the registry, which
 ;works with free HWiNFO and needs no plugin. Setup:
-;  1. In HWiNFO Settings, tick "Enable reporting to Gadget".
-;  2. In the Sensors window, right-click each reading below and tick
-;     "Report value in Gadget": Total CPU Usage, Core Clocks (avg),
+;  1. In HWiNFO's Sensors window, click Configure Sensors (the gear), open the
+;     HWiNFO Gadget tab and tick "Enable reporting to Gadget".
+;  2. On the same tab, select each reading below and tick
+;     "Report value in Gadget": Total CPU Usage, Core Clocks or Core 0 Clock,
 ;     CPU Package Power, CPU (Tctl/Tdie) or CPU Package, GPU Temperature,
 ;     GPU Core Load, GPU Clock, GPU Power, GPU Fan [%], GPU Memory Allocated,
 ;     and Framerate (from the RTSS sensor and/or HWiNFO's own PresentMon).
-;  3. Click "Set Variables" in the Gauges settings. HWiNFO.ps1 finds each
-;     reading and writes its number to VariablesHWiNFO.inc.
+;  3. Pick HWiNFO in Data Source, even if it is already picked (or click
+;     "Set Variables"). HWiNFO.ps1 finds each reading and writes its number to
+;     VariablesHWiNFO.user.inc. HWiNFO renumbers its list when the ticks
+;     change, so do this again after changing them.
 ;A reading left at -1 was not found and shows 0.
 
 [Variables]
 ;Name shown in the gauges' tooltips
 SourceName=HWiNFO
 @IncludeHWiNFO=#@#Gauges\Settings\VariablesHWiNFO.inc
+
+[HWiNFOFound] ;1 once any CPU or GPU load or temperature was found. Settings > System shows a hint at 0.
+Measure=Calc
+Formula=(Max(Max(Max(#HWiCPULoad#, #HWiCPUTemp#), Max(#HWiGPU0Load#, #HWiGPU0Temp#)), Max(Max(#HWiGPU1Load#, #HWiGPU1Temp#), Max(Max(#HWiGPU2Load#, #HWiGPU2Temp#), Max(#HWiGPU3Load#, #HWiGPU3Temp#)))) >= 0) ? 1 : 0
+UpdateDivider=-1
 
 [MeasureFPSRTSS] ;Framerate from RivaTuner, through HWiNFO
 Measure=Registry

@@ -54,7 +54,7 @@ $notRtss = $entries | Where-Object { $_.Sensor -notmatch 'RTSS|RivaTuner' }
 $vars['HWiFPSRTSS']   = Find-Index $rtss @('^Framerate$', '^Framerate')
 $vars['HWiFPSHWiNFO'] = Find-Index $notRtss @('^Framerate \(Displayed\)', '^Framerate \(Presented\)', '^Framerate')
 $vars['HWiCPULoad']  = Find-Index $cpu @('^Total CPU Usage$', '^Total CPU Utility$')
-$vars['HWiCPUClock'] = Find-Index $cpu @('^Core Clocks \(avg\)$', '^Average Effective Clock$', '^Core 0 Clock')
+$vars['HWiCPUClock'] = Find-Index $cpu @('^Core Clocks( \(avg\))?$', '^Average Effective Clock$', '^Core 0 Clock')
 $vars['HWiCPUPower'] = Find-Index $cpu @('^CPU Package Power$', '^CPU PPT$')
 $vars['HWiCPUTemp']  = Find-Index $cpu @('^CPU \(Tctl/Tdie\)$', '^CPU Package$', '^CPU Die \(average\)$', '^Core Max$', '^CPU$')
 
