@@ -160,10 +160,10 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
              up by themselves in about 20 seconds. If one stays empty,
              pick HWiNFO in Data Source again.
              If you disable a sensor in HWiNFO, or HWiNFO stops, its
-             last number stays behind. The CPU or GPU gauges show "--"
-             when none of their readings have moved for about 10
-             seconds. This needs CPU Package Power or GPU Power to
-             be ticked.
+             last number stays behind. The gauges show "--" when the
+             readings under the same HWiNFO heading haven't moved for
+             about 10 seconds. This needs Core Clocks, CPU Package
+             Power and GPU Power to be ticked.
 
 If you have more than one GPU, pick it in Settings > Monitor >
 System > GPU. For the Network gauge, type your connection's top

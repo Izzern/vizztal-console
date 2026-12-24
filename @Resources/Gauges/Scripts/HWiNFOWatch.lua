@@ -11,9 +11,10 @@
 -- refreshes the rest. PowerShell only runs when the list really changed.
 --
 -- 2. The numbers stopped. HWiNFO can leave the last value behind when you disable
--- a sensor, or if it crashes. When none of the CPU's (or GPU's) readings have
--- moved for about 10 seconds, its gauges show "--" until one moves again. If
--- the readings have no number at all, that takes about 2 seconds.
+-- a sensor, or if it crashes. Sensors are disabled by the heading, so each
+-- heading is judged by itself. When none of its readings have moved for about 10
+-- seconds, they show "--" until one moves again. If the readings have no number
+-- at all, that takes about 4 seconds.
 --
 -- Runs on Rainmeter 5.0 (LuaJIT).
 
@@ -34,7 +35,7 @@ local SHOWN = { CPULoadShown = 'CPULoad', GPULoadShown = 'GPULoad', VRAMProc = '
 local MAX_TRIES = 3 -- for each change, so a search that keeps failing stops
 
 local slot, part, lastTurn, last, tried, tries
-local readings, lastValues, same, frozen, gaps, lastLook, restless, empty, found, started
+local readings, groups, grouped, lastLook
 
 local function Text(measure)
   SKIN:Bang('!UpdateMeasure', measure)
@@ -80,46 +81,81 @@ local function ReadList()
   return string.format('%d', hash), exact or other
 end
 
-local function Watch(variable, measure, isPower, isTemp)
+local function Watch(variable, measure, isLively, neverZero)
   local index = tonumber(SKIN:GetVariable(variable, '-1')) or -1
   if index < 0 then return end
-  found[variable:gsub('^HWi', ''):gsub('%d', '')] = true
-  readings[#readings + 1] = { index = index, measure = measure, isPower = isPower, neverZero = isPower or isTemp }
+  readings[#readings + 1] = {
+    name = variable:gsub('^HWi', ''):gsub('%d', ''), index = index, measure = measure,
+    isLively = isLively, neverZero = neverZero
+  }
 end
 
 local function ListReadings()
-  readings, found = {}, {}
+  readings = {}
   if part == 'CPU' then
     Watch('HWiCPULoad', 'CPUCoreLoadMSIA')
-    Watch('HWiCPUClock', 'CPUClockMSIA')
-    Watch('HWiCPUPower', 'CPUPowerMSIA', true)
+    Watch('HWiCPUClock', 'CPUClockMSIA', true, true)
+    Watch('HWiCPUPower', 'CPUPowerMSIA', true, true)
     Watch('HWiCPUTemp', 'CPUCoreTempMSIA', false, true)
   elseif part == 'GPU' then
     local state = tonumber(SKIN:GetVariable('GPUState', '1')) or 1 -- 0 is all GPUs combined
     for gpu = 0, 3 do
       if state == 0 or state == gpu + 1 then
         for _, name in ipairs({ 'Load', 'Clock', 'Power', 'Fan', 'Temp', 'VRAM' }) do
-          Watch('HWiGPU' .. gpu .. name, 'GPU' .. gpu .. name .. 'MSIA', name == 'Power', name == 'Temp')
+          Watch('HWiGPU' .. gpu .. name, 'GPU' .. gpu .. name .. 'MSIA', name == 'Power', name == 'Power' or name == 'Temp')
         end
       end
     end
   end
 end
 
--- Also "--" when HWiNFO doesn't report the reading at all
+-- "--" when every group with the reading has stopped, or HWiNFO doesn't report it at all
 local function ShowDashes()
-  for measure, reading in pairs(SHOWN) do
-    if reading:sub(1, 3) == part then
-      local on = frozen or not found[reading]
+  for measure, name in pairs(SHOWN) do
+    if name:sub(1, 3) == part then
+      local on = true
+      for _, group in ipairs(groups) do
+        for _, reading in ipairs(group.readings) do
+          if reading.name == name and not group.frozen then on = false end
+        end
+      end
       SKIN:Bang('!SetOption', measure, 'Substitute', on and SHOW_DASHES or '')
     end
   end
 end
 
-local function SetFrozen(on)
-  frozen = on
-  for _, reading in ipairs(readings) do
+local function SetFrozen(group, on)
+  group.frozen = on
+  for _, reading in ipairs(group.readings) do
     SKIN:Bang(on and '!DisableMeasure' or '!EnableMeasure', reading.measure)
+  end
+  ShowDashes()
+end
+
+-- Puts the readings under their HWiNFO headings. While a heading can't be read,
+-- because HWiNFO is closed for example, they are all one group.
+local function GroupReadings()
+  local names, complete = {}, true
+  for i, reading in ipairs(readings) do
+    names[i] = Read('Sensor' .. reading.index)
+    if names[i] == '' or names[i] == '0' then complete = false end
+  end
+  if groups and not complete then return end
+
+  for _, group in ipairs(groups or {}) do
+    if group.frozen then SetFrozen(group, false) end
+  end
+  groups, grouped = {}, complete
+  local byName = {}
+  for i, reading in ipairs(readings) do
+    local name = complete and names[i] or ''
+    local group = byName[name]
+    if not group then
+      group = { readings = {}, same = 0, empty = 0, frozen = false, lively = false, gaps = {} }
+      byName[name] = group
+      groups[#groups + 1] = group
+    end
+    group.readings[#group.readings + 1] = reading
   end
   ShowDashes()
 end
@@ -129,7 +165,7 @@ end
 -- don't tick together. A change that came even later means that an update
 -- repeated the same numbers. The limit is where a run of repeats would be a one
 -- in a hundred thousand chance, so an idle GPU doesn't blink.
-local function Limit()
+local function Limit(gaps)
   if #gaps < 3 then return FROZEN_LATE end
   local sorted, sum, late = {}, 0, 0
   for i, gap in ipairs(gaps) do sorted[i] = gap end
@@ -147,20 +183,26 @@ end
 
 -- A live sensor can be steady: an idle GPU can sit at 0% and 35 degrees for
 -- minutes. Its power rarely is, because HWiNFO gives that to a thousandth of a
--- watt. So the numbers only count as frozen when there has been a power reading
--- like that, and it has stopped too.
-local function CheckFrozen(turn)
-  if #readings == 0 then return end
+-- watt, and nor is the CPU's clock. So a group only counts as frozen by itself
+-- when it has had a reading like that. Otherwise it follows the other groups,
+-- once it has been still for a minute.
+local function OthersFrozen(group)
+  for _, other in ipairs(groups) do
+    if other ~= group and not other.frozen then return false end
+  end
+  return #groups > 1
+end
+
+local function CheckGroup(group, slept)
   -- The PC was asleep: give HWiNFO 20 seconds more to come back
-  if lastLook and turn - lastLook > 3 then same = -10 end
-  lastLook = turn
+  if slept then group.same = -10 end
 
   local values, digits, nonzero, neverZero = {}, false, false, false
-  for i, reading in ipairs(readings) do
+  for i, reading in ipairs(group.readings) do
     -- The gauge has already read these, unless they are switched off because they froze
-    values[i] = frozen and Read('ValueRaw' .. reading.index)
+    values[i] = group.frozen and Read('ValueRaw' .. reading.index)
       or SKIN:GetMeasure(reading.measure):GetStringValue() or ''
-    if reading.isPower and values[i]:find('[.,]%d*[1-9]') then restless = true end
+    if reading.isLively and values[i]:find('[.,]%d*[1-9]') then group.lively = true end
     if values[i]:find('%d') then digits = true end
     if values[i]:find('[1-9]') then nonzero = true end
     if reading.neverZero then neverZero = true end
@@ -169,33 +211,47 @@ local function CheckFrozen(turn)
   -- Nothing but "-", or nothing at all, which Rainmeter reads as 0. An idle GPU's
   -- load is 0 too, but not its temperature or power.
   if not digits or (neverZero and not nonzero) then
-    empty = empty + 1
-    if empty >= 2 and not frozen then SetFrozen(true) end
-    lastValues, same = nil, 0
+    group.empty = group.empty + 1
+    if group.empty >= 2 and not group.frozen then SetFrozen(group, true) end
+    group.lastValues, group.same = nil, 0
     return
   end
-  empty = 0
+  group.empty = 0
 
   values = table.concat(values, '|')
-  if values ~= lastValues then
-    if lastValues and not frozen and same >= 0 and same + 1 < FROZEN_LATE then
-      gaps[#gaps + 1] = same + 1
+  if values ~= group.lastValues then
+    local gaps, gap = group.gaps, group.same + 1
+    if group.lastValues and not group.frozen and gap > 0 and gap < FROZEN_LATE then
+      gaps[#gaps + 1] = gap
       if #gaps > 300 then table.remove(gaps, 1) end
     end
-    lastValues, same = values, 0
-    if frozen then SetFrozen(false) end
+    group.lastValues, group.same = values, 0
+    if group.frozen then SetFrozen(group, false) end
     return
   end
-  same = same + 1
-  if restless and not frozen and same >= Limit() then SetFrozen(true) end
+
+  group.same = group.same + 1
+  if group.lively then
+    if not group.frozen and group.same >= Limit(group.gaps) then SetFrozen(group, true) end
+  else
+    local on = group.same >= FROZEN_LATE and OthersFrozen(group)
+    if on ~= group.frozen then SetFrozen(group, on) end
+  end
+end
+
+local function CheckFrozen(turn)
+  if not part then return end
+  if not grouped then GroupReadings() end
+  local slept = lastLook and turn - lastLook > 3
+  lastLook = turn
+  for _, group in ipairs(groups) do CheckGroup(group, slept) end
 end
 
 function Initialize()
   local config = SKIN:GetVariable('CURRENTCONFIG', ''):lower():match('([^\\]+)$')
   slot = SLOTS[config or '']
   lastTurn, last, tried, tries = nil, nil, nil, 0
-  lastValues, same, frozen, gaps, lastLook = nil, 0, false, {}, nil
-  restless, empty, started = false, 0, false
+  groups, grouped, lastLook = nil, false, nil
   part = PART[config or '']
   ListReadings()
   if not slot then SKIN:Bang('!DisableMeasure', 'HWiNFOWatch') end
@@ -207,10 +263,6 @@ function Update()
   if turn == lastTurn then return 0 end
   lastTurn = turn
 
-  if not started then
-    started = true
-    ShowDashes()
-  end
   CheckFrozen(turn)
 
   -- The list only needs a look every 10 seconds. Each gauge takes one of the five turns.
