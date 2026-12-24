@@ -4,7 +4,7 @@
 
 Author: Izzern
 
-Version 2.0.2
+Version 2.0.3
 
 Needs Rainmeter 5.0 or later, on 64-bit Windows 10 (version 1903 or
 later) or Windows 11. It will not work on older Rainmeter versions.
@@ -159,6 +159,11 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
              If you tick or turn off sensors later, the gauges catch
              up by themselves in about 20 seconds. If one stays empty,
              pick HWiNFO in Data Source again.
+             If you disable a sensor in HWiNFO, or HWiNFO stops, its
+             last number stays behind. The gauges show "--" when the
+             readings under the same HWiNFO heading haven't moved for
+             about 10 seconds. This needs Core Clocks, CPU Package
+             Power and GPU Power to be ticked.
 
 If you have more than one GPU, pick it in Settings > Monitor >
 System > GPU. For the Network gauge, type your connection's top
