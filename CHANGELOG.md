@@ -3,6 +3,13 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.3] - Unreleased
+
+### Fixed
+- The CPU and GPU gauges show "--" instead of a frozen number when HWiNFO stops
+  updating them, for example because its sensors were disabled or it crashed.
+  They come back by themselves.
+
 ## [2.0.2] - 2026-12-24
 
 ### Fixed
