@@ -1,7 +1,7 @@
 #### HWiNFO Gadget index finder ####
 # Reads the readings HWiNFO reports to the registry ("Report value in Gadget")
 # and writes the index of each one the gauges use to VariablesHWiNFO.user.inc (your own copy, not in git).
-# Readings that are not found are written as -1 and show 0 in the gauges.
+# Readings that are not found are written as -1 and show "--" in the gauges.
 # When HWiNFO reports nothing at all (it is closed, say), the saved indexes are left alone.
 
 # HWiNFOWatch.lua passes the number it worked out for the list it saw.

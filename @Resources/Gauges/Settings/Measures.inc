@@ -38,13 +38,11 @@ FinishAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usag
 [CPULoadShown] ;Whole number. HWiNFO's value is text, which a meter would show with its decimals.
 Measure=Calc
 Formula=Round(CPUCoreLoadMSIA)
-Group=HWiNFOShown
 RegExpSubstitute=1
 
-[GPULoadShown] ;HWiNFOWatch.lua makes the HWiNFOShown group read "--" when HWiNFO's numbers freeze
+[GPULoadShown] ;HWiNFOWatch.lua makes these two and VRAMProc read "--" when HWiNFO's numbers stop
 Measure=Calc
 Formula=Round(GPUCoreLoadMSIA)
-Group=HWiNFOShown
 RegExpSubstitute=1
 
 [CPUTempShown]

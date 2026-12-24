@@ -14,7 +14,7 @@
 ;     "Set Variables"). HWiNFO.ps1 finds each reading and writes its number to
 ;     VariablesHWiNFO.user.inc. When the ticks change, HWiNFOWatch.lua
 ;     does this again by itself within about 20 seconds.
-;A reading left at -1 was not found and shows 0.
+;A reading left at -1 was not found. Its gauge shows "--".
 
 [Variables]
 ;Name shown in the gauges' tooltips
