@@ -140,8 +140,17 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
                 CPU Package Power, CPU (Tctl/Tdie) or CPU Package,
                 GPU Temperature, GPU Core Load, GPU Clock, GPU Power,
                 GPU Fan [%], GPU Memory Allocated and Framerate.
-             4. Click OK and leave HWiNFO running.
-             5. Pick HWiNFO in Data Source, even if it is already
+             4. Click OK. In HWiNFO's main Settings (right-click its
+                icon by the clock), tick "Minimize Sensors instead of
+                closing" and click OK. HWiNFO only reports readings
+                while its Sensors window is open or minimized, so the
+                gauges go blank if that window is really closed.
+                Optional, on the same page: "Auto Start" opens HWiNFO
+                with Windows, and "Minimize Sensors on Startup" and
+                "Minimize Main Window on Startup" keep it out of the
+                way.
+             5. Leave HWiNFO running.
+             6. Pick HWiNFO in Data Source, even if it is already
                 picked. The readings are found automatically.
              If you tick or turn off sensors later, the gauges catch
              up by themselves in about 20 seconds. If one stays empty,

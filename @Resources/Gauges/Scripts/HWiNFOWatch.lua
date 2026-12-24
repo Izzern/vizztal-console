@@ -14,7 +14,9 @@
 local VERSION = 3
 local SLOTS = { ['cpu usage'] = 0, ['gpu usage'] = 1, ['cpu temp'] = 2, ['gpu temp'] = 3, ['fps counter'] = 4 }
 
-local slot, lastTurn, last, tried
+local MAX_TRIES = 3 -- for each change, so a search that keeps failing stops
+
+local slot, lastTurn, last, tried, tries
 
 local function Text(measure)
   SKIN:Bang('!UpdateMeasure', measure)
@@ -63,7 +65,7 @@ end
 function Initialize()
   local config = SKIN:GetVariable('CURRENTCONFIG', ''):lower():match('([^\\]+)$')
   slot = SLOTS[config or '']
-  lastTurn, last, tried = nil, nil, nil
+  lastTurn, last, tried, tries = nil, nil, nil, 0
   if not slot then SKIN:Bang('!DisableMeasure', 'HWiNFOWatch') end
 end
 
@@ -79,11 +81,13 @@ function Update()
   -- Wait until two looks in a row agree: HWiNFO fills the list bit by bit.
   local settled = now ~= nil and now == last
   last = now
-  if not settled or now == tried then return 0 end
+  if not now then tried, tries = nil, 0 end -- HWiNFO stopped reporting: start afresh when it returns
+  if not settled or (now == tried and tries >= MAX_TRIES) then return 0 end
 
   local fpsMoved = fps ~= nil and fps ~= tonumber(SKIN:GetVariable('HWiFPSRTSS', '-1'))
   if list ~= SKIN:GetVariable('HWiList', '') or fpsMoved then
-    tried = now -- once per change, even if the search fails
+    if now ~= tried then tried, tries = now, 0 end
+    tries = tries + 1
     SKIN:Bang('!SetVariable', 'HWiListNow', list)
     SKIN:Bang('!UpdateMeasure', 'HWiNFOAutoSearch')
     SKIN:Bang('!CommandMeasure', 'HWiNFOAutoSearch', 'Run')

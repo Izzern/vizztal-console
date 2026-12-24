@@ -9,6 +9,8 @@ All notable changes to this skin suite. The format follows
 - Turning HWiNFO sensors off or on no longer leaves gauges empty. HWiNFO
   renumbers its readings when that happens, and the gauges now notice and find
   them again within about 20 seconds.
+- The HWiNFO steps now include "Minimize Sensors instead of closing". Without
+  it, closing HWiNFO's Sensors window blanks the gauges.
 
 ## [2.0.1] - 2026-12-24
 

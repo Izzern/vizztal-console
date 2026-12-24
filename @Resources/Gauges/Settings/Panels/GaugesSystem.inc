@@ -1032,5 +1032,5 @@ Hidden=1
 DynamicVariables=1
 ToolTipType=1
 ToolTipTitle=HWiNFO
-ToolTipText="1. In HWiNFO's Sensors window, click Configure Sensors (the gear).#CRLF#2. On the HWiNFO Gadget tab, tick Enable reporting to Gadget.#CRLF#3. Click a reading in the list, then tick Report value in Gadget below the list.#CRLF#    Its Sidebar column changes to Yes. Repeat for each reading named in the ReadMe.#CRLF#4. Click OK, keep HWiNFO running, then pick HWiNFO here again."
+ToolTipText="1. In HWiNFO's Sensors window, click Configure Sensors (the gear).#CRLF#2. On the HWiNFO Gadget tab, tick Enable reporting to Gadget.#CRLF#3. Click a reading in the list, then tick Report value in Gadget below the list.#CRLF#    Its Sidebar column changes to Yes. Repeat for each reading named in the ReadMe.#CRLF#4. In HWiNFO's main Settings, tick Minimize Sensors instead of closing.#CRLF#    The gauges go blank if the Sensors window is really closed.#CRLF#5. Click OK, keep HWiNFO running, then pick HWiNFO here again."
 LeftMouseUpAction=[!HideMeterGroup "DSDrop"][!WriteKeyValue Variables DataSource "HWiNFO" "#@#\Gauges\Settings\VariablesUser.user.inc"][!CommandMeasure HWiNFOScript "Run"]
