@@ -50,7 +50,6 @@ function Find-Index($list, [string[]]$patterns, [string]$unit = '') {
 
 $cpu = $entries | Where-Object { $_.Sensor -notmatch '^[di]?GPU' }
 $vars = [ordered]@{}
-$vars['HWiSearch']   = 2 # Raise this and HWiSearchNeeded in Measures-HWiNFO.inc together to make everyone search again
 $vars['HWiRegHKey']  = $hive
 $rtss = $entries | Where-Object { $_.Sensor -match 'RTSS|RivaTuner' }
 $notRtss = $entries | Where-Object { $_.Sensor -notmatch 'RTSS|RivaTuner' }
@@ -100,6 +99,10 @@ for ($n = 0; $n -le 3; $n++) {
     $vars["HWiGPU${n}VRAM"]  = Find-Index $gpu @('^GPU Memory Allocated$', '^GPU D3D Memory Dedicated$', '^GPU Memory Used$')
 }
 
+# Last on purpose: a half-written file then counts as old, and the gauge searches again.
+# Raise this and HWiSearchNeeded in Measures-HWiNFO.inc together to make everyone search again.
+$vars['HWiSearch'] = 2
+
 $lines = @(
     ';======================================',
     ';---- HWiNFO Gadget Index Numbers -----',
@@ -111,10 +114,14 @@ $lines = @(
 )
 foreach ($k in $vars.Keys) { $lines += "$k=$($vars[$k])" }
 $newContent = $lines -join "`r`n"
-$oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $variableFilePath -Raw) } else { '' }
+# After an update every gauge searches at the same moment, so the file can be busy: try for a few seconds.
 # Only write when something changed, so Rainmeter does not refresh skins for nothing.
-if ($newContent.Trim() -ne $oldContent.Trim()) {
-    $newContent | Out-File -FilePath $variableFilePath -Encoding UTF8 -Force
+# "Saved" tells [HWiNFOAutoSearch] to refresh. It must not refresh otherwise, or it would loop.
+for ($try = 1; $try -le 20; $try++) {
+    try {
+        $oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $variableFilePath -Raw -ErrorAction Stop) } else { '' }
+        if ($newContent.Trim() -eq $oldContent.Trim()) { 'Saved'; break }
+        $newContent | Out-File -FilePath $variableFilePath -Encoding UTF8 -Force -ErrorAction Stop
+    } catch { }
+    Start-Sleep -Milliseconds 150
 }
-# Tells [HWiNFOAutoSearch] that the numbers are saved. It must not refresh otherwise, or it would loop.
-if (([string](Get-Content -Path $variableFilePath -Raw)).Trim() -eq $newContent.Trim()) { 'Saved' }

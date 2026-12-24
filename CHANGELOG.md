@@ -3,7 +3,7 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.0.1] - 2026-12-24
 
 ### Fixed
 - **HWiNFO setup steps** now point to the right place: the HWiNFO Gadget tab
