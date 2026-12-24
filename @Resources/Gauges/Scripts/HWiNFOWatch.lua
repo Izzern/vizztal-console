@@ -12,7 +12,7 @@
 --
 -- 2. The numbers froze. HWiNFO leaves the last value behind when you disable a
 -- sensor, or if it crashes. When none of the CPU's (or GPU's) readings have
--- moved for about a minute, its gauges show "--" until one moves again.
+-- moved for about 10 seconds, its gauges show "--" until one moves again.
 --
 -- Runs on Rainmeter 5.0 (LuaJIT).
 
@@ -23,12 +23,14 @@ local SLOTS = { ['cpu usage'] = 0, ['gpu usage'] = 1, ['cpu temp'] = 2, ['gpu te
 
 -- Which readings each gauge depends on
 local PART = { ['cpu usage'] = 'CPU', ['cpu temp'] = 'CPU', ['gpu usage'] = 'GPU', ['gpu temp'] = 'GPU' }
-local FROZEN_AFTER = 6 -- looks in a row without a change, 10 seconds apart. Looks, not time, so waking the PC from sleep is safe.
+-- Looks in a row without a change before the numbers count as frozen. They are 2 seconds apart.
+local FROZEN_SOON = 5 -- the usual limit
+local FROZEN_LATE = 30 -- until HWiNFO's pace is known, and the most it can ever be
 local NO_CHANGE = '"^~$":""' -- a substitution that never matches
 local MAX_TRIES = 3 -- for each change, so a search that keeps failing stops
 
 local slot, lastTurn, last, tried, tries
-local readings, powers, lastValues, same, frozen
+local readings, lastValues, same, frozen, gaps, lastLook
 
 local function Text(measure)
   SKIN:Bang('!UpdateMeasure', measure)
@@ -107,45 +109,72 @@ local function SetFrozen(on)
   SKIN:Bang('!SetOptionGroup', 'HWiNFOShown', 'Substitute', on and '"^.+$":"--"' or NO_CHANGE)
 end
 
+-- Going by the last few minutes: the usual number of looks between two changes
+-- is HWiNFO's pace. How often a change came later than that says how often an
+-- update repeats the same numbers. The limit is where a run of repeats would be
+-- a one in ten million chance, so an idle GPU doesn't blink.
+local function Limit()
+  if #gaps < 3 then return FROZEN_LATE end
+  local sorted, updates = {}, 0
+  for i, gap in ipairs(gaps) do sorted[i] = gap end
+  table.sort(sorted)
+  local pace = sorted[math.ceil(#sorted * 0.6)]
+  for _, gap in ipairs(gaps) do updates = updates + math.max(1, math.floor(gap / pace + 0.5)) end
+  local repeats = (updates - #gaps + 1) / (updates + 1)
+  local limit = math.ceil(pace * math.log(1e-7) / math.log(repeats))
+  return math.min(math.max(FROZEN_SOON, limit), FROZEN_LATE)
+end
+
 -- A live sensor can be steady: an idle GPU can sit at 0% and 35 degrees for
--- minutes. Its power never is, because HWiNFO gives that to a thousandth of a
+-- minutes. Its power rarely is, because HWiNFO gives that to a thousandth of a
 -- watt. So the numbers only count as frozen when a power reading like that is
 -- among them and has stopped too.
-local function CheckFrozen()
+local function CheckFrozen(turn)
   if #readings == 0 then return end
+  -- The PC was asleep: give HWiNFO 20 seconds more to come back
+  if lastLook and turn - lastLook > 3 then same = -10 end
+  lastLook = turn
+
   local values, restless = {}, false
   for i, reading in ipairs(readings) do
-    values[i] = Read('ValueRaw' .. reading.index)
+    -- The gauge has already read these, unless they are switched off because they froze
+    values[i] = frozen and Read('ValueRaw' .. reading.index)
+      or SKIN:GetMeasure(reading.measure):GetStringValue() or ''
     if reading.isPower and values[i]:find('[.,]%d*[1-9]') then restless = true end
   end
   values = table.concat(values, '|')
   if values ~= lastValues then
+    if lastValues and same >= 0 and same + 1 < FROZEN_LATE then
+      gaps[#gaps + 1] = same + 1
+      if #gaps > 60 then table.remove(gaps, 1) end
+    end
     lastValues, same = values, 0
     if frozen then SetFrozen(false) end
     return
   end
   same = same + 1
-  if restless and not frozen and same >= FROZEN_AFTER then SetFrozen(true) end
+  if restless and not frozen and same >= Limit() then SetFrozen(true) end
 end
 
 function Initialize()
   local config = SKIN:GetVariable('CURRENTCONFIG', ''):lower():match('([^\\]+)$')
   slot = SLOTS[config or '']
   lastTurn, last, tried, tries = nil, nil, nil, 0
-  lastValues, same, frozen = nil, 0, false
+  lastValues, same, frozen, gaps, lastLook = nil, 0, false, {}, nil
   ListReadings(PART[config or ''])
   if not slot then SKIN:Bang('!DisableMeasure', 'HWiNFOWatch') end
 end
 
 function Update()
   if not slot then return 0 end
-  -- Turns are 2 seconds long, and each gauge takes one of the five.
-  local turn = math.floor(os.time() / 2)
-  if turn % 5 ~= slot or turn == lastTurn then return 0 end
+  local turn = math.floor(os.time() / 2) -- 2 seconds long
+  if turn == lastTurn then return 0 end
   lastTurn = turn
 
-  CheckFrozen()
+  CheckFrozen(turn)
 
+  -- The list only needs a look every 10 seconds. Each gauge takes one of the five turns.
+  if turn % 5 ~= slot then return 0 end
   local list, fps = ReadList()
   local now = list and (list .. '/' .. (fps or ''))
   -- Wait until two looks in a row agree: HWiNFO fills the list bit by bit.
