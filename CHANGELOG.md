@@ -3,35 +3,29 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.3] - Unreleased
+## [2.0.3] - 2026-12-24
+
+2.0.1 and 2.0.2 never came out with an installer, so their changes are listed
+here too.
 
 ### Fixed
-- The CPU and GPU gauges show "--" instead of a frozen number when HWiNFO stops
-  updating them, for example because its sensors were disabled or it crashed.
-  They come back by themselves.
-
-## [2.0.2] - 2026-12-24
-
-### Fixed
-- Turning HWiNFO sensors off or on no longer leaves gauges empty. HWiNFO
-  renumbers its readings when that happens, and the gauges now notice and find
-  them again within about 20 seconds.
-- The HWiNFO steps now cover its startup and minimize settings. The gauges are
-  blank unless HWiNFO's Sensors window is open or minimized.
-
-## [2.0.1] - 2026-12-24
-
-### Fixed
-- **HWiNFO setup steps** now point to the right place: the HWiNFO Gadget tab
-  under Configure Sensors. The old steps could leave every gauge at "--" or 0%.
-- Settings > Monitor > System now says so when HWiNFO is picked but no readings
-  were found, instead of leaving the gauges blank without a reason.
-- The CPU clock is found when HWiNFO lists it as "Core Clocks".
 - **GPU readings from HWiNFO 8.46 and later** are found. HWiNFO renamed its GPU
   sensors to "dGPU" and "iGPU", which left every GPU gauge at "--" or 0%.
+- **Stopped readings** no longer look live. When a group of sensors is disabled
+  in HWiNFO, or HWiNFO crashes, its last numbers stay behind. The CPU and GPU
+  gauges now show "--" after about 10 seconds, and come back by themselves. They
+  also show "--" instead of 0% when HWiNFO doesn't report the reading.
+- Turning HWiNFO sensors off or on no longer leaves gauges empty. HWiNFO can
+  renumber its readings when that happens, and the gauges now notice and find
+  them again within about 20 seconds. They also do this after an update.
+- The CPU clock is found when HWiNFO lists it as "Core Clocks".
 - With more than one GPU, each one's HWiNFO readings are matched by name.
 - CPU usage shows a whole number with HWiNFO.
-- After an update, the gauges look for the HWiNFO readings again by themselves.
+- **HWiNFO setup steps** now point to the right place, the HWiNFO Gadget tab
+  under Configure Sensors, and cover its startup and minimize settings. The
+  gauges only get readings while HWiNFO's Sensors window is open or minimized.
+- Settings > Monitor > System now says so when HWiNFO is picked but no readings
+  were found, instead of leaving the gauges blank without a reason.
 
 ## [2.0] - 2026-12-22
 

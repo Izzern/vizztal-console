@@ -4,7 +4,7 @@
 
 Author: Izzern
 
-Version 2.0.2
+Version 2.0.3
 
 Needs Rainmeter 5.0 or later, on 64-bit Windows 10 (version 1903 or
 later) or Windows 11. It will not work on older Rainmeter versions.
