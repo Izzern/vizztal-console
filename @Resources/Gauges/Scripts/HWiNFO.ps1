@@ -2,6 +2,7 @@
 # Reads the readings HWiNFO reports to the registry ("Report value in Gadget")
 # and writes the index of each one the gauges use to VariablesHWiNFO.user.inc (your own copy, not in git).
 # Readings that are not found are written as -1 and show 0 in the gauges.
+# When HWiNFO reports nothing at all (it is closed, say), the saved indexes are left alone.
 
 $scriptFolder = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $variableFilePath = Join-Path -Path (Split-Path -Parent $scriptFolder) -ChildPath 'Settings\VariablesHWiNFO.user.inc'
@@ -28,9 +29,10 @@ if ($key) {
         }
     }
 }
+if ($entries.Count -eq 0) { return }
 $entries = $entries | Sort-Object Index
 
-# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..."; 0 if none
+# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..." or "dGPU [#0]: ..." (dGPU and iGPU since HWiNFO 8.46); 0 if none
 function Get-GpuNumber($sensor) {
     if ($sensor -match '\[#(\d+)\]') { return [int]$Matches[1] }
     return 0
@@ -46,7 +48,7 @@ function Find-Index($list, [string[]]$patterns, [string]$unit = '') {
     return -1
 }
 
-$cpu = $entries | Where-Object { $_.Sensor -notmatch '^GPU' }
+$cpu = $entries | Where-Object { $_.Sensor -notmatch '^[di]?GPU' }
 $vars = [ordered]@{}
 $vars['HWiRegHKey']  = $hive
 $rtss = $entries | Where-Object { $_.Sensor -match 'RTSS|RivaTuner' }
@@ -54,12 +56,41 @@ $notRtss = $entries | Where-Object { $_.Sensor -notmatch 'RTSS|RivaTuner' }
 $vars['HWiFPSRTSS']   = Find-Index $rtss @('^Framerate$', '^Framerate')
 $vars['HWiFPSHWiNFO'] = Find-Index $notRtss @('^Framerate \(Displayed\)', '^Framerate \(Presented\)', '^Framerate')
 $vars['HWiCPULoad']  = Find-Index $cpu @('^Total CPU Usage$', '^Total CPU Utility$')
-$vars['HWiCPUClock'] = Find-Index $cpu @('^Core Clocks \(avg\)$', '^Average Effective Clock$', '^Core 0 Clock')
+$vars['HWiCPUClock'] = Find-Index $cpu @('^Core Clocks( \(avg\))?$', '^Average Effective Clock$', '^Core 0 Clock')
 $vars['HWiCPUPower'] = Find-Index $cpu @('^CPU Package Power$', '^CPU PPT$')
 $vars['HWiCPUTemp']  = Find-Index $cpu @('^CPU \(Tctl/Tdie\)$', '^CPU Package$', '^CPU Die \(average\)$', '^Core Max$', '^CPU$')
 
+# HWiNFO's GPU number for each GPU in Settings. HWiNFO may count them in another order than
+# Windows, so match on the name first, then hand out the ones left over in order.
+$gpuEntries = @($entries | Where-Object { $_.Sensor -match '^[di]?GPU' })
+$free = @($gpuEntries | ForEach-Object { Get-GpuNumber $_.Sensor } | Sort-Object -Unique)
+$hardwareFile = Join-Path -Path (Split-Path -Parent $scriptFolder) -ChildPath 'Settings\VariablesHardware.user.inc'
+$hardware = if (Test-Path $hardwareFile) { [string](Get-Content -Path $hardwareFile -Raw) } else { '' }
+$gpuNumbers = @(-1, -1, -1, -1)
 for ($n = 0; $n -le 3; $n++) {
-    $gpu = $entries | Where-Object { $_.Sensor -match '^GPU' -and (Get-GpuNumber $_.Sensor) -eq $n }
+    if ($hardware -notmatch "(?m)^GPU$($n + 1)Name=(.+?)\s*$" -or $Matches[1] -eq 'N/A') { continue }
+    $name = $Matches[1]
+    foreach ($number in $free) {
+        # The name must end there, so "RTX 5060" does not match an "RTX 5060 Ti"
+        $isThisOne = $gpuEntries | Where-Object {
+            (Get-GpuNumber $_.Sensor) -eq $number -and $_.Sensor -match ([regex]::Escape($name) + '\s*(:|$)')
+        }
+        if ($isThisOne) {
+            $gpuNumbers[$n] = $number
+            $free = @($free | Where-Object { $_ -ne $number })
+            break
+        }
+    }
+}
+for ($n = 0; $n -le 3; $n++) {
+    if ($gpuNumbers[$n] -lt 0 -and $free.Count -gt 0) {
+        $gpuNumbers[$n] = $free[0]
+        $free = @($free | Select-Object -Skip 1)
+    }
+}
+
+for ($n = 0; $n -le 3; $n++) {
+    $gpu = $gpuEntries | Where-Object { (Get-GpuNumber $_.Sensor) -eq $gpuNumbers[$n] }
     $vars["HWiGPU${n}Load"]  = Find-Index $gpu @('^GPU Core Load$', '^GPU Utilization$', '^GPU D3D Usage$')
     $vars["HWiGPU${n}Clock"] = Find-Index $gpu @('^GPU Clock$', '^GPU Core Clock$')
     $vars["HWiGPU${n}Power"] = Find-Index $gpu @('^GPU Power$', '^Total Board Power', '^GPU ASIC Power$', '^Total Graphics Power')
@@ -67,6 +98,10 @@ for ($n = 0; $n -le 3; $n++) {
     $vars["HWiGPU${n}Temp"]  = Find-Index $gpu @('^GPU Temperature$', '^GPU Edge Temperature$')
     $vars["HWiGPU${n}VRAM"]  = Find-Index $gpu @('^GPU Memory Allocated$', '^GPU D3D Memory Dedicated$', '^GPU Memory Used$')
 }
+
+# Last on purpose: a half-written file then counts as old, and the gauge searches again.
+# Raise this and HWiSearchNeeded in Measures-HWiNFO.inc together to make everyone search again.
+$vars['HWiSearch'] = 2
 
 $lines = @(
     ';======================================',
@@ -79,8 +114,14 @@ $lines = @(
 )
 foreach ($k in $vars.Keys) { $lines += "$k=$($vars[$k])" }
 $newContent = $lines -join "`r`n"
-$oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $variableFilePath -Raw) } else { '' }
+# After an update every gauge searches at the same moment, so the file can be busy: try for a few seconds.
 # Only write when something changed, so Rainmeter does not refresh skins for nothing.
-if ($newContent.Trim() -ne $oldContent.Trim()) {
-    $newContent | Out-File -FilePath $variableFilePath -Encoding UTF8 -Force
+# "Saved" tells [HWiNFOAutoSearch] to refresh. It must not refresh otherwise, or it would loop.
+for ($try = 1; $try -le 20; $try++) {
+    try {
+        $oldContent = if (Test-Path $variableFilePath) { [string](Get-Content -Path $variableFilePath -Raw -ErrorAction Stop) } else { '' }
+        if ($newContent.Trim() -eq $oldContent.Trim()) { 'Saved'; break }
+        $newContent | Out-File -FilePath $variableFilePath -Encoding UTF8 -Force -ErrorAction Stop
+    } catch { }
+    Start-Sleep -Milliseconds 150
 }

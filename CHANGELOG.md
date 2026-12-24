@@ -3,6 +3,20 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1] - 2026-12-24
+
+### Fixed
+- **HWiNFO setup steps** now point to the right place: the HWiNFO Gadget tab
+  under Configure Sensors. The old steps could leave every gauge at "--" or 0%.
+- Settings > Monitor > System now says so when HWiNFO is picked but no readings
+  were found, instead of leaving the gauges blank without a reason.
+- The CPU clock is found when HWiNFO lists it as "Core Clocks".
+- **GPU readings from HWiNFO 8.46 and later** are found. HWiNFO renamed its GPU
+  sensors to "dGPU" and "iGPU", which left every GPU gauge at "--" or 0%.
+- With more than one GPU, each one's HWiNFO readings are matched by name.
+- CPU usage shows a whole number with HWiNFO.
+- After an update, the gauges look for the HWiNFO readings again by themselves.
+
 ## [2.0] - 2026-12-22
 
 Needs Rainmeter 5.0 or later (64-bit).
