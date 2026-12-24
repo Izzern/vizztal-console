@@ -35,6 +35,10 @@ FinishAction=[!Refresh "#ROOTCONFIG#\cpu usage"][!Refresh "#ROOTCONFIG#\gpu usag
 ;=================================================================
 ;A reading the data source can't give reads 0. These show "--" instead
 ;of a misleading 0 in the gauges' numbers and tooltips.
+[CPULoadShown] ;Whole number. HWiNFO's value is text, which a meter would show with its decimals.
+Measure=Calc
+Formula=Round(CPUCoreLoadMSIA)
+
 [CPUTempShown]
 Measure=Calc
 Formula=CPUCoreTempMSIA

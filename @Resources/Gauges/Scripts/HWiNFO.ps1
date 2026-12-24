@@ -30,7 +30,7 @@ if ($key) {
 }
 $entries = $entries | Sort-Object Index
 
-# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..." (laptops use dGPU and iGPU); 0 if none
+# GPU number from a sensor name such as "GPU [#1]: NVIDIA ..." or "dGPU [#0]: ..." (dGPU and iGPU since HWiNFO 8.46); 0 if none
 function Get-GpuNumber($sensor) {
     if ($sensor -match '\[#(\d+)\]') { return [int]$Matches[1] }
     return 0
@@ -58,8 +58,37 @@ $vars['HWiCPUClock'] = Find-Index $cpu @('^Core Clocks( \(avg\))?$', '^Average E
 $vars['HWiCPUPower'] = Find-Index $cpu @('^CPU Package Power$', '^CPU PPT$')
 $vars['HWiCPUTemp']  = Find-Index $cpu @('^CPU \(Tctl/Tdie\)$', '^CPU Package$', '^CPU Die \(average\)$', '^Core Max$', '^CPU$')
 
+# HWiNFO's GPU number for each GPU in Settings. HWiNFO may count them in another order than
+# Windows, so match on the name first, then hand out the ones left over in order.
+$gpuEntries = @($entries | Where-Object { $_.Sensor -match '^[di]?GPU' })
+$free = @($gpuEntries | ForEach-Object { Get-GpuNumber $_.Sensor } | Sort-Object -Unique)
+$hardwareFile = Join-Path -Path (Split-Path -Parent $scriptFolder) -ChildPath 'Settings\VariablesHardware.user.inc'
+$hardware = if (Test-Path $hardwareFile) { [string](Get-Content -Path $hardwareFile -Raw) } else { '' }
+$gpuNumbers = @(-1, -1, -1, -1)
 for ($n = 0; $n -le 3; $n++) {
-    $gpu = $entries | Where-Object { $_.Sensor -match '^[di]?GPU' -and (Get-GpuNumber $_.Sensor) -eq $n }
+    if ($hardware -notmatch "(?m)^GPU$($n + 1)Name=(.+?)\s*$" -or $Matches[1] -eq 'N/A') { continue }
+    $name = $Matches[1]
+    foreach ($number in $free) {
+        # The name must end there, so "RTX 5060" does not match an "RTX 5060 Ti"
+        $isThisOne = $gpuEntries | Where-Object {
+            (Get-GpuNumber $_.Sensor) -eq $number -and $_.Sensor -match ([regex]::Escape($name) + '\s*(:|$)')
+        }
+        if ($isThisOne) {
+            $gpuNumbers[$n] = $number
+            $free = @($free | Where-Object { $_ -ne $number })
+            break
+        }
+    }
+}
+for ($n = 0; $n -le 3; $n++) {
+    if ($gpuNumbers[$n] -lt 0 -and $free.Count -gt 0) {
+        $gpuNumbers[$n] = $free[0]
+        $free = @($free | Select-Object -Skip 1)
+    }
+}
+
+for ($n = 0; $n -le 3; $n++) {
+    $gpu = $gpuEntries | Where-Object { (Get-GpuNumber $_.Sensor) -eq $gpuNumbers[$n] }
     $vars["HWiGPU${n}Load"]  = Find-Index $gpu @('^GPU Core Load$', '^GPU Utilization$', '^GPU D3D Usage$')
     $vars["HWiGPU${n}Clock"] = Find-Index $gpu @('^GPU Clock$', '^GPU Core Clock$')
     $vars["HWiGPU${n}Power"] = Find-Index $gpu @('^GPU Power$', '^Total Board Power', '^GPU ASIC Power$', '^Total Graphics Power')

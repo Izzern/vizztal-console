@@ -11,7 +11,10 @@ All notable changes to this skin suite. The format follows
 - Settings > Monitor > System now says so when HWiNFO is picked but no readings
   were found, instead of leaving the gauges blank without a reason.
 - The CPU clock is found when HWiNFO lists it as "Core Clocks".
-- Laptop GPUs, which HWiNFO lists as "dGPU" or "iGPU", are found too.
+- **GPU readings from HWiNFO 8.46 and later** are found. HWiNFO renamed its GPU
+  sensors to "dGPU" and "iGPU", which left every GPU gauge at "--" or 0%.
+- With more than one GPU, each one's HWiNFO readings are matched by name.
+- CPU usage shows a whole number with HWiNFO.
 
 ## [2.0] - 2026-12-22
 
