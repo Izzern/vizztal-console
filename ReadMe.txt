@@ -142,8 +142,10 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
                 GPU Fan [%], GPU Memory Allocated and Framerate.
              4. Click OK and leave HWiNFO running.
              5. Pick HWiNFO in Data Source, even if it is already
-                picked. The readings are found automatically. Do this
-                again whenever you change what is ticked.
+                picked. The readings are found automatically.
+             If you tick or turn off sensors later, the gauges catch
+             up by themselves in about 20 seconds. If one stays empty,
+             pick HWiNFO in Data Source again.
 
 If you have more than one GPU, pick it in Settings > Monitor >
 System > GPU. For the Network gauge, type your connection's top

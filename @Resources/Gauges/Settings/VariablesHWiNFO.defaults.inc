@@ -5,7 +5,7 @@
 ;-1 means the reading was not found in HWiNFO's Gadget list.
 
 [Variables]
-HWiSearch=0
+HWiList=
 HWiRegHKey=HKEY_CURRENT_USER
 HWiFPSRTSS=-1
 HWiFPSHWiNFO=-1
