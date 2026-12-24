@@ -145,9 +145,13 @@ HWiNFO       Everything, including FPS. FPS comes from RivaTuner
                 closing" and click OK. HWiNFO only reports readings
                 while its Sensors window is open or minimized, so the
                 gauges go blank if that window is really closed.
-                Optional, on the same page: "Auto Start" opens HWiNFO
-                with Windows, and "Minimize Sensors on Startup" and
-                "Minimize Main Window on Startup" keep it out of the
+                On the same page, tick "Show Sensors on Startup" and
+                "Minimize Sensors on Startup". Without the first one,
+                the gauges stay blank after HWiNFO restarts until you
+                open its Sensors window. (If you start HWiNFO with
+                "Sensors-only" ticked, it opens them anyway.)
+                Optional: "Auto Start" opens HWiNFO with Windows, and
+                "Minimize Main Window on Startup" keeps it out of the
                 way.
              5. Leave HWiNFO running.
              6. Pick HWiNFO in Data Source, even if it is already
