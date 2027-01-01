@@ -217,7 +217,10 @@ function SetIcon(i, path)
     SKIN:Bang('!SetOption', meter, 'ToolTipText', tip)
   end
 
-  local png = cache .. name .. '.png'
+  -- Store apps have their own file name (see ExtractIcons.ps1), so a blank
+  -- picture that an older version saved for one is never used.
+  local store = path:lower():find('\\windowsapps\\', 1, true)
+  local png = cache .. name .. (store and '.store.png' or '.png')
   if name ~= '' and Exists(png) then
     SKIN:Bang('!SetOption', 'Icon' .. i, 'ImageName', png)
     SKIN:Bang('!SetOption', 'Icon' .. i, 'ImageTint', '255,255,255')

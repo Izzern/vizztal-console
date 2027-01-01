@@ -3,6 +3,12 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+- **Store apps show their real icon in the Sound Deck.** Apps like Windows 11's Media
+  Player had a blank window picture on their row.
+
 ## [2.2.1] - 2026-12-31
 
 ### Fixed
