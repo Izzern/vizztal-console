@@ -3,6 +3,14 @@
 All notable changes to this skin suite. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- The **Set Variables** button in Settings > Monitor > System is now called
+  **Detect Hardware**.
+- The ReadMe explains how your hardware is found, and what to do if you install
+  without the included layout.
+
 ## [2.2.1] - 2026-12-31
 
 ### Fixed

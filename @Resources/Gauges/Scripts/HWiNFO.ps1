@@ -120,7 +120,7 @@ $lines = @(
     ';======================================',
     ';---- HWiNFO Gadget Index Numbers -----',
     ';======================================',
-    ';Written by Scripts\HWiNFO.ps1 when you click Set Variables.',
+    ';Written by Scripts\HWiNFO.ps1 when you click Detect Hardware.',
     ';-1 means the reading was not found in HWiNFO''s Gadget list.',
     '',
     '[Variables]'

@@ -715,7 +715,7 @@ MeterStyle=UiText
 X=(979 * #SettingsScale#)
 Y=(651 * #SettingsScale#)
 StringAlign=CENTERCENTER
-Text="Set Variables"
+Text="Detect Hardware"
 
 ;-------------- What the adapter and GPU arrows pick -------------
 
@@ -749,7 +749,7 @@ ActionList5=Pick5
 Pick5=[!WriteKeyValue Variables GPUState "4" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables GPUSelection "#GPU4Name#" "#@#Gauges\Settings\VariablesUser.user.inc"][!WriteKeyValue Variables VRAMSelection "#VRAM4#" "#@#Gauges\Settings\VariablesUser.user.inc"][!Refresh][!Refresh "#ROOTCONFIG#\gpu usage"][!Refresh "#ROOTCONFIG#\vram usage"][!Refresh "#ROOTCONFIG#\gpu temp"][!Refresh "#ROOTCONFIG#\FPS Counter"]
 DynamicVariables=1
 
-;------- Shown while Set Variables looks for your hardware -------
+;------ Shown while Detect Hardware looks for your hardware ------
 
 [MeasureCountdown]
 Measure=Loop

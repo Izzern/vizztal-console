@@ -11,7 +11,7 @@
 ;     GPU Core Load, GPU Clock, GPU Power, GPU Fan [%], GPU Memory Allocated,
 ;     and Framerate (from the RTSS sensor and/or HWiNFO's own PresentMon).
 ;  3. Pick HWiNFO in Data Source, even if it is already picked (or click
-;     "Set Variables"). HWiNFO.ps1 finds each reading and writes its number to
+;     "Detect Hardware"). HWiNFO.ps1 finds each reading and writes its number to
 ;     VariablesHWiNFO.user.inc. When the ticks change, HWiNFOWatch.lua
 ;     does this again by itself within about 20 seconds.
 ;A reading left at -1 was not found. Its gauge shows "--".

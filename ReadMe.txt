@@ -49,10 +49,27 @@ it to step through them. The icon still opens Settings.
 Battery shows -- on a PC without a battery.
 Both read Windows directly, so they work with any data source.
 
-The Welcome skin finds your CPU, GPU, RAM and network adapters each
-time it opens or refreshes, and saves them for the gauges. If a
-device is missing later, click Set Variables in Settings > Monitor >
-System.
+To find your CPU, GPU, RAM and network adapters, see Hardware
+Detection below.
+
+=================================================================
+----------------------- Hardware Detection ----------------------
+=================================================================
+
+The gauges need to know your CPU, GPU, RAM and network adapters. The
+Welcome skin finds them each time it opens or refreshes, and saves
+them. It takes about 10 seconds.
+
+  - Installed with "Apply included layout" ticked: Welcome opens by
+    itself, so there is nothing to do.
+  - Installed for the first time with it unticked: Welcome doesn't
+    open, so nothing is detected yet. Open Rainmeter's Manage window,
+    open the Vizztach folder, pick Welcome.ini and click Load.
+  - Updating: your hardware is already saved, so you can leave it
+    unticked and skip this.
+  - Added or changed a part, or a device is missing: click Detect
+    Hardware at the bottom of Settings > Monitor > System. In 2.2.1
+    and earlier this button is called Set Variables.
 
 =================================================================
 ----------------------------- Settings --------------------------
